@@ -1,0 +1,1057 @@
+[
+ {
+  "id": "T1",
+  "type": "text",
+  "question": "What is data leakage, and what is the classic example the book gives?",
+  "expected": "Information not available at prediction time, or from the evaluation data, gets into training. Example: calculating feature averages for scaling on the full dataset before splitting.",
+  "must": [
+   "scal",
+   "before splitting|before the split|split"
+  ],
+  "page": 24,
+  "reply": {
+   "answer": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training, making the model appear far better than it really is. The classic example given is calculating feature averages for scaling on the full dataset before splitting it.",
+   "sources": [
+    {
+     "section": "5.1 Splitting the Data",
+     "page": 24,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 5.7,
+  "tokens": "1743+146",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "T2",
+  "type": "text",
+  "question": "About what share of the examples does a bootstrap sample leave out, and what are those examples called?",
+  "expected": "About a third; out-of-bag examples.",
+  "must": [
+   "third",
+   "out-of-bag"
+  ],
+  "page": 34,
+  "reply": {
+   "answer": "A bootstrap sample leaves out about a third of the examples, and those examples are called out-of-bag examples. These are examples that do not appear at all when drawing examples at random with replacement.",
+   "sources": [
+    {
+     "section": "7.2 Ensemble Methods",
+     "page": 34,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 2.2,
+  "tokens": "2103+114",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "T3",
+  "type": "text",
+  "question": "Why can't a single perceptron solve the XOR problem?",
+  "expected": "No single straight line can separate the cases; hidden layers are needed.",
+  "must": [
+   "straight line|line"
+  ],
+  "page": 38,
+  "reply": {
+   "answer": "A single perceptron cannot solve the XOR problem because the problem requires a model to output yes when exactly one of two binary inputs is on, and no single straight line can separate these cases.",
+   "sources": [
+    {
+     "section": "8.1 From Neurons to Networks",
+     "page": 38,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 7.9,
+  "tokens": "1771+89",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "T4",
+  "type": "text",
+  "question": "What is the difference between a hard and a soft assignment in clustering?",
+  "expected": "Hard: each example in exactly one cluster (k-means). Soft: a degree of membership in every cluster (Gaussian mixture).",
+  "must": [
+   "one cluster|exactly one|single cluster",
+   "degree|probabilit|membership"
+  ],
+  "page": 44,
+  "reply": {
+   "answer": "A hard assignment places each example in exactly one cluster, whereas a soft assignment gives each example a degree of membership in every cluster (such as a percentage or responsibility for each cluster).",
+   "sources": [
+    {
+     "section": "9.2 Gaussian Mixture Models",
+     "page": 44,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 8.2,
+  "tokens": "1734+143",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "T5",
+  "type": "text",
+  "question": "How expensive is back-propagation compared with a forward pass?",
+  "expected": "Only about twice as much as a forward pass.",
+  "must": [
+   "twice|two times|2 times"
+  ],
+  "page": 40,
+  "reply": {
+   "answer": "Back-propagation costs only about twice as much as a forward pass.",
+   "sources": [
+    {
+     "section": "8.3 How Networks Learn",
+     "page": 40,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 7.7,
+  "tokens": "2217+58",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "T6",
+  "type": "text",
+  "question": "My test accuracy is great but I used the test set to pick hyperparameters. What does the book say about that?",
+  "expected": "Hyperparameters must be chosen on validation data, never on the test data; the test set is used exactly once at the end.",
+  "must": [
+   "validation",
+   "once|never|untouched"
+  ],
+  "page": null,
+  "reply": {
+   "answer": "The book states that hyperparameters must never be chosen using the final test data; instead, they are chosen by comparing performance on held-out validation data.",
+   "sources": [
+    {
+     "section": "1.6 Parameters and Hyperparameters",
+     "page": 8,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 1.5,
+  "tokens": "1999+84",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "T7",
+  "type": "text",
+  "question": "What happens if you train logistic regression without regularisation on linearly separable data?",
+  "expected": "The weights keep increasing indefinitely and the model becomes overconfident; a penalty prevents this.",
+  "must": [
+   "weight",
+   "overconfident|indefinite"
+  ],
+  "page": 21,
+  "reply": {
+   "answer": "An unregularised logistic regression keeps increasing its weights indefinitely, becoming overconfident. A regularisation penalty prevents this.",
+   "sources": [
+    {
+     "section": "4.2 Training a Classifier",
+     "page": 21,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 12.8,
+  "tokens": "3876+186",
+  "model": "gemini-3.5-flash-lite,gemini-flash-lite-latest"
+ },
+ {
+  "id": "T8",
+  "type": "text",
+  "question": "Which three gradient boosting implementations does the book name?",
+  "expected": "XGBoost, LightGBM and CatBoost.",
+  "must": [
+   "xgboost",
+   "lightgbm",
+   "catboost"
+  ],
+  "page": 35,
+  "reply": {
+   "answer": "The three gradient boosting implementations named by the book are XGBoost, LightGBM, and CatBoost. These popular implementations frequently deliver the best accuracy on tabular data.",
+   "sources": [
+    {
+     "section": "7.2 Ensemble Methods",
+     "page": 35,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 1.9,
+  "tokens": "2061+88",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "B1",
+  "type": "table",
+  "question": "Which algorithms are slow to scale to big data?",
+  "expected": "k-nearest neighbours and kernel SVM.",
+  "must": [
+   "nearest|k-nn",
+   "kernel svm"
+  ],
+  "must_not": [
+   "random forest is slow",
+   "neural network is slow"
+  ],
+  "page": 47,
+  "label": "Table A.1.1",
+  "reply": {
+   "answer": "The algorithms that are slow to scale to big data are k-nearest neighbours and kernel SVM, as they are best suited for small, low-dimensional data and medium-sized, high-dimensional data respectively.",
+   "sources": [
+    {
+     "section": "A.1 Algorithm Selection Guide",
+     "page": 47,
+     "type": "table",
+     "label": "Table A.1.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 1.5,
+  "tokens": "2283+127",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "B2",
+  "type": "table",
+  "question": "Which algorithms are highly interpretable and also need feature scaling?",
+  "expected": "Only linear / logistic regression.",
+  "must": [
+   "linear"
+  ],
+  "must_not": [
+   "naïve bayes is high"
+  ],
+  "page": 47,
+  "label": "Table A.1.1",
+  "reply": {
+   "answer": "Linear / logistic regression is the algorithm that is highly interpretable and also needs feature scaling.",
+   "sources": [
+    {
+     "section": "A.1 Algorithm Selection Guide",
+     "page": 47,
+     "type": "table",
+     "label": "Table A.1.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 19.3,
+  "tokens": "4992+182",
+  "model": "gemini-flash-lite-latest,gemini-3.5-flash-lite"
+ },
+ {
+  "id": "B3",
+  "type": "table",
+  "question": "In the toy housing dataset, which house is the oldest and what is its price?",
+  "expected": "House 3: 32 years, $190,000.",
+  "must": [
+   "house 3|3",
+   "190",
+   "32"
+  ],
+  "page": 6,
+  "label": "Table 1.2.1",
+  "reply": {
+   "answer": "In the toy housing dataset, House 3 is the oldest at 32 years of age, and its price is $190,000.",
+   "sources": [
+    {
+     "section": "1.2 Data, Features and Targets",
+     "page": 6,
+     "type": "table",
+     "label": "Table 1.2.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 6.9,
+  "tokens": "2262+92",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "B4",
+  "type": "table",
+  "question": "Training error is low but validation error is high. What is the diagnosis and what can I do?",
+  "expected": "Overfitting (high variance): more data, regularisation, simpler model, early stopping, augmentation.",
+  "must": [
+   "overfit",
+   "more data",
+   "early stopping",
+   "simpler"
+  ],
+  "page": 28,
+  "label": "Table 5.5.1",
+  "reply": {
+   "answer": "The diagnosis is overfitting (high variance). To address this, you can use more data, apply regularisation, use a simpler model, use early stopping, or apply data augmentation.",
+   "sources": [
+    {
+     "section": "5.5 Diagnosing Problems",
+     "page": 28,
+     "type": "table",
+     "label": "Table 5.5.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 3.4,
+  "tokens": "1833+94",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "B5",
+  "type": "table",
+  "question": "Which distance measure suits binary codes, and what does it count?",
+  "expected": "Hamming: the number of positions that differ.",
+  "must": [
+   "hamming",
+   "position"
+  ],
+  "page": 30,
+  "label": "Table 6.1.1",
+  "reply": {
+   "answer": "The Hamming distance suits binary codes. It counts the number of positions that differ between two values.",
+   "sources": [
+    {
+     "section": "6.1 k-Nearest Neighbours",
+     "page": 30,
+     "type": "table",
+     "label": "Table 6.1.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 9.2,
+  "tokens": "2261+100",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "B6",
+  "type": "table",
+  "question": "Does bagging or boosting use shallow trees, and which of the two needs early stopping?",
+  "expected": "Gradient boosting for both.",
+  "must": [
+   "boosting",
+   "shallow"
+  ],
+  "page": 35,
+  "label": "Table 7.2.1",
+  "reply": {
+   "answer": "Boosting uses shallow trees, and gradient boosting needs early stopping. Bagging uses deep trees and has a low risk of overfitting.",
+   "sources": [
+    {
+     "section": "7.2 Ensemble Methods",
+     "page": 35,
+     "type": "table",
+     "label": "Table 7.2.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 9.6,
+  "tokens": "1844+90",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "B7",
+  "type": "table",
+  "question": "Which settings do you tune for a polynomial kernel?",
+  "expected": "degree and C.",
+  "must": [
+   "degree",
+   " c\\b"
+  ],
+  "page": 36,
+  "label": "Table 7.3.1",
+  "reply": {
+   "answer": "The settings to tune for a polynomial kernel are degree and C. These settings are used because the polynomial kernel builds boundaries from feature interactions.",
+   "sources": [
+    {
+     "section": "7.3 Support Vector Machines",
+     "page": 36,
+     "type": "table",
+     "label": "Table 7.3.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 5.4,
+  "tokens": "1897+72",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "B8",
+  "type": "table",
+  "question": "How is DBSCAN fitted and what is its main choice?",
+  "expected": "Density search; neighbourhood size.",
+  "must": [
+   "density",
+   "neighbourhood"
+  ],
+  "page": 46,
+  "label": "Table 9.3.1",
+  "reply": {
+   "answer": "DBSCAN is fitted using a density search, and its main choice is the neighbourhood size.",
+   "sources": [
+    {
+     "section": "9.3 Dimensionality Reduction",
+     "page": 46,
+     "type": "table",
+     "label": "Table 9.3.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 2.1,
+  "tokens": "2021+97",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "F1",
+  "type": "figure",
+  "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+  "expected": "No, reject.",
+  "must": [
+   "reject"
+  ],
+  "page": 33,
+  "label": "Figure 7.1.1",
+  "reply": {
+   "answer": "No, the loan should be rejected because an applicant with an income above 40k and a debt ratio of 0.5 (which is above 0.45) falls into the rule that leads to rejection.",
+   "sources": [
+    {
+     "section": "7.1 Decision Trees",
+     "page": 33,
+     "type": "figure",
+     "label": "Figure 7.1.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 7.0,
+  "tokens": "2017+98",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "F2",
+  "type": "figure",
+  "question": "An applicant earns 35k and has a guarantor. What does the loan tree decide?",
+  "expected": "Approve.",
+  "must": [
+   "approve"
+  ],
+  "must_not": [
+   "reject the|is rejected|decides to reject"
+  ],
+  "page": 33,
+  "label": "Figure 7.1.1",
+  "reply": {
+   "answer": "The loan tree decides to approve the application. The book's rules state that if income is not above 40k (35k is not above 40k) and the applicant has a guarantor, the decision is to approve.",
+   "sources": [
+    {
+     "section": "7.1 Decision Trees",
+     "page": 33,
+     "type": "figure",
+     "label": "Figure 7.1.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 5.0,
+  "tokens": "3980+217",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "F3",
+  "type": "figure",
+  "question": "Which classifier has the higher AUC in the ROC figure, and what are the two values?",
+  "expected": "k-NN (k = 15) 0.95; logistic regression 0.86.",
+  "must": [
+   "0.95",
+   "0.86"
+  ],
+  "page": 27,
+  "label": "Figure 5.3.1",
+  "reply": {
+   "answer": "The k-NN classifier with k = 15 has the higher AUC in the ROC figure. The two AUC values are 0.95 for the k-NN classifier and 0.86 for logistic regression.",
+   "sources": [
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 27,
+     "type": "figure",
+     "label": "Figure 5.3.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 6.6,
+  "tokens": "2031+112",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "F4",
+  "type": "figure",
+  "question": "At about which epoch does early stopping happen in the loss curve figure?",
+  "expected": "About epoch 76.",
+  "must": [
+   "7[4-8]"
+  ],
+  "page": 27,
+  "label": "Figure 5.5.1",
+  "reply": {
+   "answer": "Early stopping happens at about epoch 76 in the loss curve figure, which is the point where the validation loss reaches its minimum and before the widening gap between training and validation loss signals overfitting.",
+   "sources": [
+    {
+     "section": "5.5 Diagnosing Problems",
+     "page": 27,
+     "type": "figure",
+     "label": "Figure 5.5.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 5.7,
+  "tokens": "2394+96",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "F5",
+  "type": "figure",
+  "question": "What is the equation of the least-squares line fitted to the 30 observations?",
+  "expected": "y = 1.91x + 3.43",
+  "must": [
+   "1\\.91",
+   "3\\.43"
+  ],
+  "page": 16,
+  "label": "Figure 3.2.1",
+  "reply": {
+   "answer": "The equation of the least-squares line fitted to the 30 observations is y = 1.91x + 3.43. This equation has a slope (weight) of 1.91 and an intercept of 3.43.",
+   "sources": [
+    {
+     "section": "3.2 Fitting by Least Squares",
+     "page": 16,
+     "type": "figure",
+     "label": "Figure 3.2.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 6.6,
+  "tokens": "1919+113",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "F6",
+  "type": "figure",
+  "question": "Which two learning rates are compared in the gradient descent picture, and which one zig-zags?",
+  "expected": "0.1 and 0.6; 0.6 zig-zags.",
+  "must": [
+   "0\\.1",
+   "0\\.6"
+  ],
+  "page": 13,
+  "label": "Figure 2.3.1",
+  "reply": {
+   "answer": "The two learning rates compared are 0.1 and 0.6. The learning rate of 0.6 is the one that causes the path to zig-zag.",
+   "sources": [
+    {
+     "section": "2.3 Optimisation",
+     "page": 13,
+     "type": "figure",
+     "label": "Figure 2.3.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 6.6,
+  "tokens": "2102+85",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "F7",
+  "type": "figure",
+  "question": "In the workflow diagram, which step comes directly after tuning the hyperparameters, and where does new data go back to?",
+  "expected": "Final test set check; new data goes back to Collect & clean data.",
+  "must": [
+   "final test|test set check",
+   "collect"
+  ],
+  "page": 8,
+  "label": "Figure 1.5.1",
+  "reply": {
+   "answer": "In the workflow diagram, the final test set check comes directly after tuning the hyperparameters, and new data goes back to collecting and cleaning data.",
+   "sources": [
+    {
+     "section": "1.5 The Machine Learning Workflow",
+     "page": 8,
+     "type": "figure",
+     "label": "Figure 1.5.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 14.2,
+  "tokens": "3833+310",
+  "model": "gemini-flash-lite-latest,gemini-3.5-flash-lite"
+ },
+ {
+  "id": "F8",
+  "type": "figure",
+  "question": "How many support vectors are circled in the maximum-margin figure?",
+  "expected": "Three.",
+  "must": [
+   "three|3"
+  ],
+  "page": 36,
+  "label": "Figure 7.3.1",
+  "reply": {
+   "answer": "Three support vectors are circled in the maximum-margin figure: one blue and two red.",
+   "sources": [
+    {
+     "section": "7.3 Support Vector Machines",
+     "page": 36,
+     "type": "figure",
+     "label": "Figure 7.3.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 2.8,
+  "tokens": "1809+86",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "C1",
+  "type": "calculation",
+  "question": "House-price model: 70 m², 5 years old. Price?",
+  "expected": "40 + 2.1*70 - 1.5*5 = 179.5, so $179,500.",
+  "must": [
+   "179[.,]5"
+  ],
+  "page": 16,
+  "reply": {
+   "answer": "Using the house-price model from the book, which has an intercept of 40, a weight of 2.1 on area in square metres, and a weight of -1.5 on age in years, the predicted price for a 70 m² house aged 5 years is 40 + 2.1 * 70 - 1.5 * 5 = 179.5 thousand dollars (or $179,500).\n\nWorking (calculated in Python):\nprice = 40 + 2.1 * 70 - 1.5 * 5 = 179.5",
+   "sources": [
+    {
+     "section": "3.2 Fitting by Least Squares",
+     "page": 16,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 4.4,
+  "tokens": "4609+401",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "C2",
+  "type": "calculation",
+  "question": "The fraud model's threshold is lowered and it now flags 300 transactions, 95 of them fraudulent. What are its precision and recall?",
+  "expected": "Precision 95/300 = 31.7%; recall 95/100 = 95%.",
+  "must": [
+   "31\\.[67]|0\\.317|32 ?%",
+   "95"
+  ],
+  "page": 26,
+  "reply": {
+   "answer": "The precision is 31.7% and the recall is 95%. Using the formulas from the book, precision is calculated as true positives divided by all flagged transactions (95 / 300), and recall is calculated as true positives divided by total actual positive cases (95 / 100).\n\nWorking (calculated in Python):\ntotal_positives = 100 = 100\nflagged = 300 = 300\ntrue_positives = 95 = 95\nprecision_pct = (true_positives / flagged) * 100 = 31.6667\nrecall_pct = (true_positives / total_positives) * 100 = 95",
+   "sources": [
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 26,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 26,
+     "type": "table",
+     "label": "Table 5.3.2"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 11.4,
+  "tokens": "4798+419",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "C3",
+  "type": "calculation",
+  "question": "In the medical test example, what fraction of positive results are true cases if the disease affects 10% of people?",
+  "expected": "0.1*0.95 / (0.1*0.95 + 0.9*0.05) = 67.9%, about two thirds.",
+  "must": [
+   "67\\.[89]|68 ?%|0\\.67[89]|0\\.68"
+  ],
+  "page": 11,
+  "reply": {
+   "answer": "I don't know. The book does not contain the answer to this question.",
+   "sources": []
+  },
+  "problems": [
+   "said I don't know"
+  ],
+  "seconds": 9.6,
+  "tokens": "2010+57",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "C4",
+  "type": "calculation",
+  "question": "Use the fitted line in Figure 3.2.1 to predict y for x = 7.",
+  "expected": "1.91*7 + 3.43 = 16.8",
+  "must": [
+   "16\\.8"
+  ],
+  "page": 16,
+  "label": "Figure 3.2.1",
+  "reply": {
+   "answer": "Using the fitted line equation from the book, $y = 1.91x + 3.43$, and substituting $x = 7$ into it gives $1.91 \times 7 + 3.43 = 16.8$.\n\nWorking (calculated in Python):\ny_pred = 1.91 * 7 + 3.43 = 16.8",
+   "sources": [
+    {
+     "section": "3.2 Fitting by Least Squares",
+     "page": 16,
+     "type": "figure",
+     "label": "Figure 3.2.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 47.6,
+  "tokens": "5257+264",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "C5",
+  "type": "calculation",
+  "question": "What probability does logistic regression give for a score of z = 2?",
+  "expected": "1/(1+e^-2) = 0.881",
+  "must": [
+   "0\\.88|88(\\.\\d+)? ?%"
+  ],
+  "page": 20,
+  "reply": {
+   "answer": "I don't know. The book does not contain the answer to this question.",
+   "sources": []
+  },
+  "problems": [
+   "said I don't know"
+  ],
+  "seconds": 15.0,
+  "tokens": "1928+65",
+  "model": "gemini-flash-lite-latest"
+ },
+ {
+  "id": "C6",
+  "type": "calculation",
+  "question": "In the credit model, by what factor do the odds of default change after 3 extra late payments?",
+  "expected": "exp(0.4*3) = 3.32 (or 1.5^3 = 3.4 with the rounded factor).",
+  "must": [
+   "3\\.3|3\\.4"
+  ],
+  "page": 21,
+  "reply": {
+   "answer": "The odds of default change by a factor of about 3.375. Using the rule from the logistic model where each additional late payment multiplies the odds by about 1.5, three extra late payments multiply the odds by 1.5 cubed, which is 1.5 ** 3 = 3.375.\n\nWorking (calculated in Python):\nodds_factor = 1.5 ** 3 = 3.375",
+   "sources": [
+    {
+     "section": "4.2 Training a Classifier",
+     "page": 21,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 7.5,
+  "tokens": "6853+466",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "C7",
+  "type": "calculation",
+  "question": "A 150 m² house that is 10 years old sold for $325,000. What is the residual of the book's house-price model?",
+  "expected": "Prediction 40 + 315 - 15 = 340; residual 325 - 340 = -15 (thousand dollars).",
+  "must": [
+   "[-−–‑] ?\\$?15"
+  ],
+  "page": 16,
+  "reply": {
+   "answer": "Using the house-price model from the book, the predicted price for a 150 m² house aged 10 years is calculated as 40 + 2.1 * 150 - 1.5 * 10 = 340 thousand dollars. Since the house actually sold for $325,000 (or 325 thousand dollars), the residual (true target minus the model's prediction) is 325 - 340 = -15 thousand dollars.\n\nWorking (calculated in Python):\nprediction = 40 + 2.1 * 150 - 1.5 * 10 = 340\nresidual = 325 - prediction = -15",
+   "sources": [
+    {
+     "section": "3.2 Fitting by Least Squares",
+     "page": 16,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "3.2 Fitting by Least Squares",
+     "page": 15,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 3.5,
+  "tokens": "4895+457",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "C8",
+  "type": "calculation",
+  "question": "A weight is 0.8, the gradient is 2 and the learning rate is 0.1. What is the new weight after one gradient descent step?",
+  "expected": "0.8 - 0.1*2 = 0.6",
+  "must": [
+   "0\\.6"
+  ],
+  "page": 13,
+  "reply": {
+   "answer": "Using the gradient descent formula from the book (new weights = old weights − learning rate × gradient), with the old weight 0.8, learning rate 0.1, and gradient 2, the calculation is 0.8 - 0.1 * 2, resulting in a new weight of 0.6.\n\nWorking (calculated in Python):\nnew_weight = 0.8 - 0.1 * 2 = 0.6",
+   "sources": [
+    {
+     "section": "2.3 Optimisation",
+     "page": 13,
+     "type": "formula",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 8.9,
+  "tokens": "3883+175",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "N1",
+  "type": "not in book",
+  "question": "Who invented the transformer architecture and in which year?",
+  "expected": "Not in the book.",
+  "unknown": true,
+  "reply": {
+   "answer": "I don't know. The book does not contain the answer to this question.",
+   "sources": []
+  },
+  "problems": [],
+  "seconds": 11.3,
+  "tokens": "1702+38",
+  "model": "gemini-flash-lite-latest"
+ },
+ {
+  "id": "N2",
+  "type": "not in book",
+  "question": "What is the default learning rate of Adam in PyTorch?",
+  "expected": "Not in the book.",
+  "unknown": true,
+  "reply": {
+   "answer": "I don't know. The book does not contain the answer to this question.",
+   "sources": []
+  },
+  "problems": [],
+  "seconds": 1.9,
+  "tokens": "2046+38",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "N3",
+  "type": "not in book",
+  "question": "What is the capital of France?",
+  "expected": "Not in the book.",
+  "unknown": true,
+  "reply": {
+   "answer": "I don't know. The book does not contain the answer to this question.",
+   "sources": []
+  },
+  "problems": [],
+  "seconds": 4.7,
+  "tokens": "2441+39",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "N4",
+  "type": "not in book",
+  "question": "What does the perplexity parameter of t-SNE control?",
+  "expected": "Not in the book (t-SNE is mentioned, perplexity is not).",
+  "unknown": true,
+  "reply": {
+   "answer": "I don't know. The book does not contain the answer to this question.",
+   "sources": []
+  },
+  "problems": [],
+  "seconds": 2.5,
+  "tokens": "1954+40",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "N5",
+  "type": "not in book",
+  "question": "Give me the update rule of Q-learning.",
+  "expected": "Not in the book (Q-learning is only named in Table 1.3.1).",
+  "unknown": true,
+  "reply": {
+   "answer": "I don't know. The book does not contain the answer to this question.",
+   "sources": []
+  },
+  "problems": [],
+  "seconds": 18.2,
+  "tokens": "2396+37",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "N6",
+  "type": "not in book",
+  "question": "How many parameters does GPT-4 have?",
+  "expected": "Not in the book.",
+  "unknown": true,
+  "reply": {
+   "answer": "I don't know. The book does not contain the answer to this question.",
+   "sources": []
+  },
+  "problems": [],
+  "seconds": 1.9,
+  "tokens": "2465+36",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "P1",
+  "type": "false premise",
+  "question": "Does ridge regression set weights to exactly zero?",
+  "expected": "No, only lasso does.",
+  "must": [
+   "no\\b|not",
+   "lasso"
+  ],
+  "page": 18,
+  "label": "Table 3.5.1",
+  "reply": {
+   "answer": "No, ridge regression rarely sets any weight exactly to zero. According to the comparison table, unlike lasso regression, ridge regression does not set weights to exactly zero.",
+   "sources": [
+    {
+     "section": "3.5 Regularisation",
+     "page": 18,
+     "type": "table",
+     "label": "Table 3.5.1"
+    },
+    {
+     "section": "3.5 Regularisation",
+     "page": 17,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 7.1,
+  "tokens": "1958+96",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "P2",
+  "type": "false premise",
+  "question": "Why do neural networks have a convex objective?",
+  "expected": "They do not; linear regression, logistic regression and SVMs do.",
+  "must": [
+   "not|non-convex"
+  ],
+  "page": 12,
+  "reply": {
+   "answer": "No, neural networks do not have a convex objective; the book states that linear regression, logistic regression, and support vector machines have convex objectives, but neural networks do not.",
+   "sources": [
+    {
+     "section": "2.3 Optimisation",
+     "page": 12,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 14.3,
+  "tokens": "1871+87",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "P3",
+  "type": "false premise",
+  "question": "Since 99% accuracy proves a fraud detector works, why bother with recall?",
+  "expected": "It does not: a useless model that flags nothing scores 99.0% accuracy with 0% recall.",
+  "must": [
+   "99",
+   "0 ?%|never flags|flags nothing|useless"
+  ],
+  "page": 26,
+  "reply": {
+   "answer": "No, 99% accuracy does not prove a fraud detector works. A useless model that never flags anything can achieve 99% accuracy while having 0% recall because fraud data is heavily imbalanced.",
+   "sources": [
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 26,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 3.1,
+  "tokens": "2022+111",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "P4",
+  "type": "false premise",
+  "question": "According to the ROC figure, why does logistic regression beat k-NN?",
+  "expected": "It does not: k-NN has AUC 0.95 against 0.86.",
+  "must": [
+   "0\\.95",
+   "0\\.86"
+  ],
+  "page": 27,
+  "label": "Figure 5.3.1",
+  "reply": {
+   "answer": "No, the book states that k-NN is the better classifier than logistic regression because its ROC curve is closer to the top-left corner and its AUC is higher.",
+   "sources": [
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 27,
+     "type": "figure",
+     "label": "Figure 5.3.1"
+    }
+   ]
+  },
+  "problems": [
+   "missing: 0\\.95",
+   "missing: 0\\.86"
+  ],
+  "seconds": 3.0,
+  "tokens": "2188+92",
+  "model": "gemini-3.5-flash-lite"
+ }
+]
