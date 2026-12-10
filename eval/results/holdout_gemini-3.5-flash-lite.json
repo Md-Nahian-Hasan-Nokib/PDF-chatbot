@@ -1,0 +1,523 @@
+[
+ {
+  "id": "HT1",
+  "type": "text",
+  "question": "What do the k-means++ starting centroids fix?",
+  "expected": "They are spread apart, which greatly reduces the risk of a poor local optimum.",
+  "must": [
+   "local optim|poor|risk",
+   "apart|spread"
+  ],
+  "page": 43,
+  "reply": {
+   "answer": "The k-means++ initialisation fixes the risk of settling at a local optimum by spreading the starting centroids apart.",
+   "sources": [
+    {
+     "section": "9.1 Clustering",
+     "page": 43,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 3.0,
+  "tokens": "2112+74",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HT2",
+  "type": "text",
+  "question": "Is AUC of 0.5 good?",
+  "expected": "No, 0.5 is random guessing.",
+  "must": [
+   "random"
+  ],
+  "page": 26,
+  "reply": {
+   "answer": "No, an AUC of 0.5 is not good because it represents random guessing.",
+   "sources": [
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 26,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 1.7,
+  "tokens": "2041+66",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HT3",
+  "type": "text",
+  "question": "What does removing a training point that is not a support vector do to the SVM?",
+  "expected": "Nothing; only support vectors determine the boundary.",
+  "must": [
+   "not change|without changing|unchanged|no effect|nothing|does not (affect|alter)|not affect"
+  ],
+  "page": 35,
+  "reply": {
+   "answer": "Removing a training point that is not a support vector does not change the SVM model. The position of the decision boundary depends only on the few training examples closest to the boundary, which are the support vectors.",
+   "sources": [
+    {
+     "section": "7.3 Support Vector Machines",
+     "page": 35,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 26.2,
+  "tokens": "1786+85",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HB1",
+  "type": "table",
+  "question": "Which activation function has outputs that sum to 1 and where is it used?",
+  "expected": "Softmax; output layer for multiclass classification.",
+  "must": [
+   "softmax",
+   "multiclass|output layer"
+  ],
+  "page": 40,
+  "label": "Table 8.2.1",
+  "reply": {
+   "answer": "The activation function whose outputs sum to 1 is the softmax function, and it is used as the output layer for multiclass classification.",
+   "sources": [
+    {
+     "section": "8.2 Activation Functions",
+     "page": 40,
+     "type": "table",
+     "label": "Table 8.2.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 2.1,
+  "tokens": "2180+81",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HB2",
+  "type": "table",
+  "question": "Compare k-NN and Naive Bayes on training effort and prediction effort.",
+  "expected": "k-NN: none / high. Naive Bayes: one pass of counting / very low.",
+  "must": [
+   "none|no training|stores",
+   "high",
+   "one pass",
+   "very low"
+  ],
+  "page": 31,
+  "label": "Table 6.2.1",
+  "reply": {
+   "answer": "For training effort, k-NN requires none as it stores the data, while Naïve Bayes requires one pass of counting. For prediction effort, k-NN is high because it compares with all data, whereas Naïve Bayes has very low prediction effort.",
+   "sources": [
+    {
+     "section": "6.2 Naïve Bayes",
+     "page": 31,
+     "type": "table",
+     "label": "Table 6.2.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 13.9,
+  "tokens": "2029+152",
+  "model": "gemini-flash-lite-latest"
+ },
+ {
+  "id": "HB3",
+  "type": "table",
+  "question": "List every algorithm in the selection guide that does not need scaling.",
+  "expected": "Naive Bayes, decision tree, random forest, gradient boosting.",
+  "must": [
+   "bayes",
+   "decision tree",
+   "random forest",
+   "gradient boosting"
+  ],
+  "must_not": [
+   "kernel svm",
+   "neural network"
+  ],
+  "page": 47,
+  "label": "Table A.1.1",
+  "reply": {
+   "answer": "The algorithms in the selection guide that do not need scaling are Naïve Bayes, Decision tree, Random forest, and Gradient boosting.",
+   "sources": [
+    {
+     "section": "A.1 Algorithm Selection Guide",
+     "page": 47,
+     "type": "table",
+     "label": "Table A.1.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 2.1,
+  "tokens": "2186+152",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HB4",
+  "type": "table",
+  "question": "What is the average price of the five houses in the toy dataset?",
+  "expected": "(210+345+190+360+268)/5 = 274.6, so $274,600.",
+  "must": [
+   "274[.,]6"
+  ],
+  "page": 6,
+  "label": "Table 1.2.1",
+  "reply": {
+   "answer": "The average price of the five houses in the toy dataset is 274.6 thousand dollars ($274,600). This is calculated by dividing the sum of the prices of all five houses (210, 345, 190, 360, and 268 thousand dollars) by 5.\n\nWorking (calculated in Python):\naverage_price = (210 + 345 + 190 + 360 + 268) / 5 = 274.6",
+   "sources": [
+    {
+     "section": "1.2 Data, Features and Targets",
+     "page": 6,
+     "type": "table",
+     "label": "Table 1.2.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 4.1,
+  "tokens": "5492+575",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HF1",
+  "type": "figure",
+  "question": "Loan tree: income 40k exactly, no guarantor. Decision?",
+  "expected": "Reject: 40k is not above 40k, so guarantor is asked; no guarantor gives reject.",
+  "must": [
+   "reject"
+  ],
+  "page": 33,
+  "label": "Figure 7.1.1",
+  "reply": {
+   "answer": "The decision is to reject the loan. Since the income is exactly 40k, it is not above 40k, so it follows the no branch to the question 'Has guarantor?', and since there is no guarantor, the outcome is reject.",
+   "sources": [
+    {
+     "section": "7.1 Decision Trees",
+     "page": 33,
+     "type": "figure",
+     "label": "Figure 7.1.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 1.5,
+  "tokens": "2289+108",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HF2",
+  "type": "figure",
+  "question": "What is the entropy and the misclassification impurity at p = 0.5?",
+  "expected": "Entropy 1 bit, misclassification 0.5.",
+  "must": [
+   "\\b1(\\.0)?\\b|one bit",
+   "0\\.5"
+  ],
+  "page": 34,
+  "label": "Figure 7.1.2",
+  "reply": {
+   "answer": "At p = 0.5, the entropy is 1.0 and the misclassification impurity is 0.5.",
+   "sources": [
+    {
+     "section": "7.1 Decision Trees",
+     "page": 34,
+     "type": "figure",
+     "label": "Figure 7.1.2"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 2.7,
+  "tokens": "2011+104",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HF3",
+  "type": "figure",
+  "question": "What output does Leaky ReLU give around z = -4 compared with ReLU?",
+  "expected": "About -0.4; ReLU gives 0.",
+  "must": [
+   "0\\.4",
+   "\\b0\\b|zero"
+  ],
+  "page": 39,
+  "label": "Figure 8.2.1",
+  "reply": {
+   "answer": "Leaky ReLU gives a value of about -0.4 at z = -4, whereas ReLU gives 0 for all negative z. Leaky ReLU has a small slope of 0.1 for negative z, while ReLU outputs zero.",
+   "sources": [
+    {
+     "section": "8.2 Activation Functions",
+     "page": 39,
+     "type": "figure",
+     "label": "Figure 8.2.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 2.3,
+  "tokens": "2339+146",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HF4",
+  "type": "figure",
+  "question": "Roughly how much variance do the first 10 principal components of the digit images keep?",
+  "expected": "About 74%.",
+  "must": [
+   "7[34]|0\\.7"
+  ],
+  "page": 45,
+  "label": "Figure 9.3.1",
+  "reply": {
+   "answer": "The first 10 principal components keep about 74% of the variation of the digit images. The cumulative curve reaches approximately 0.74 after 10 components in the scree plot.",
+   "sources": [
+    {
+     "section": "9.3 Dimensionality Reduction",
+     "page": 45,
+     "type": "figure",
+     "label": "Figure 9.3.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 1.9,
+  "tokens": "2277+128",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HC1",
+  "type": "calculation",
+  "question": "A classifier has TP = 40, FP = 10, FN = 20 and TN = 130. Give accuracy, precision, recall, specificity and F1.",
+  "expected": "0.85, 0.80, 0.667, 0.929, 0.727",
+  "must": [
+   "0\\.85|85",
+   "0\\.8|80",
+   "66\\.[67]|0\\.66|0\\.67|67",
+   "92\\.[89]|0\\.92|0\\.93|93",
+   "72\\.7|0\\.72|0\\.73|73"
+  ],
+  "page": 26,
+  "label": "Table 5.3.2",
+  "reply": {
+   "answer": "The accuracy is 85.0% using the formula (TP + TN) / all (40 + 130 / 200), precision is 80.0% using TP / (TP + FP) (40 / 40 + 10), recall is 66.7% using TP / (TP + FN) (40 / 40 + 20), specificity is 92.9% using TN / (TN + FP) (130 / 130 + 10), and the F1 score is 72.7% using the harmonic mean of precision and recall.\n\nWorking (calculated in Python):\nall_cases = tp + fp + fn + tn = 200\naccuracy = (tp + tn) / all_cases = 0.85\nprecision = tp / (tp + fp) = 0.8\nrecall = tp / (tp + fn) = 0.6667\nspecificity = tn / (tn + fp) = 0.9286\nf1 = 2 * precision * recall / (precision + recall) = 0.7273",
+   "sources": [
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 26,
+     "type": "table",
+     "label": "Table 5.3.2"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 40.3,
+  "tokens": "6303+577",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HC2",
+  "type": "calculation",
+  "question": "How many parameters, including biases, would a fully connected network with 5 inputs, one hidden layer of 4 units and 2 outputs have?",
+  "expected": "5*4 + 4 + 4*2 + 2 = 34",
+  "must": [
+   "34"
+  ],
+  "page": 39,
+  "label": "Figure 8.1.1",
+  "reply": {
+   "answer": "A fully connected network with 5 inputs, one hidden layer of 4 units, and 2 outputs has 34 parameters in total, including 28 weights and 6 biases. This is calculated using the formula from the book by finding the sum of the weights between adjacent layers (5 times 4 plus 4 times 2 equals 28) and adding the number of biases for the hidden and output units (4 plus 2 equals 6), giving 34 parameters in total.\n\nWorking (calculated in Python):\nweights = (5 * 4) + (4 * 2) = 28\nbiases = 4 + 2 = 6\ntotal_parameters = weights + biases = 34",
+   "sources": [
+    {
+     "section": "8.1 From Neurons to Networks",
+     "page": 39,
+     "type": "figure",
+     "label": "Figure 8.1.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 12.0,
+  "tokens": "4365+288",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HC3",
+  "type": "calculation",
+  "question": "The house-price model predicts which is more expensive: 80 m² and new, or 100 m² and 30 years old? By how much?",
+  "expected": "208 vs 205: the 80 m² new house by 3 thousand dollars.",
+  "must": [
+   "208",
+   "205"
+  ],
+  "page": 16,
+  "reply": {
+   "answer": "Using the house-price model formula of intercept 40 plus 2.1 times area in square metres minus 1.5 times age in years, the 80 square metre and new house (0 years old) is predicted at 40 + 2.1 * 80 - 1.5 * 0 = 208 thousand dollars. The 100 square metre and 30-year-old house is predicted at 40 + 2.1 * 100 - 1.5 * 30 = 205 thousand dollars. Therefore, the 80 square metre and new house is more expensive by 3 thousand dollars.\n\nWorking (calculated in Python):\nprice1 = 40 + 2.1 * 80 - 1.5 * 0 = 208\nprice2 = 40 + 2.1 * 100 - 1.5 * 30 = 205\ndifference = price1 - price2 = 3",
+   "sources": [
+    {
+     "section": "3.2 Fitting by Least Squares",
+     "page": 16,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 4.3,
+  "tokens": "4979+428",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HC4",
+  "type": "calculation",
+  "question": "What is the Manhattan distance between the points (1, 2) and (4, 6)?",
+  "expected": "3 + 4 = 7",
+  "must": [
+   "7"
+  ],
+  "page": 30,
+  "reply": {
+   "answer": "The Manhattan distance between the points (1, 2) and (4, 6) is 7. Using the Manhattan distance rule from the book, which sums the differences along each axis separately, the calculation is abs(1 - 4) + abs(2 - 6), resulting in 7.\n\nWorking (calculated in Python):\ndist = abs(1 - 4) + abs(2 - 6) = 7",
+   "sources": [
+    {
+     "section": "6.1 k-Nearest Neighbours",
+     "page": 30,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "6.1 k-Nearest Neighbours",
+     "page": 30,
+     "type": "table",
+     "label": "Table 6.1.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 5.0,
+  "tokens": "5948+243",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HN1",
+  "type": "not in book",
+  "question": "How does the LSTM forget gate work?",
+  "expected": "Not in the book (LSTM is only named).",
+  "unknown": true,
+  "reply": {
+   "answer": "I don't know. The book does not contain the answer to this question.",
+   "sources": []
+  },
+  "problems": [],
+  "seconds": 41.8,
+  "tokens": "2252+59",
+  "model": "gemini-flash-lite-latest"
+ },
+ {
+  "id": "HN2",
+  "type": "not in book",
+  "question": "What is LoRA fine-tuning?",
+  "expected": "Not in the book.",
+  "unknown": true,
+  "reply": {
+   "answer": "I don't know. The book does not contain the answer to this question.",
+   "sources": []
+  },
+  "problems": [],
+  "seconds": 1.9,
+  "tokens": "1842+36",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HN3",
+  "type": "not in book",
+  "question": "How much does it cost to train a random forest on AWS?",
+  "expected": "Not in the book.",
+  "unknown": true,
+  "reply": {
+   "answer": "I don't know. The book does not contain the answer to this question.",
+   "sources": []
+  },
+  "problems": [],
+  "seconds": 2.2,
+  "tokens": "2195+37",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HN4",
+  "type": "not in book",
+  "question": "In the loan tree, what interest rate does an approved applicant get?",
+  "expected": "Not in the book.",
+  "unknown": true,
+  "reply": {
+   "answer": "I don't know. The book does not contain the answer to this question.",
+   "sources": []
+  },
+  "problems": [],
+  "seconds": 60.2,
+  "tokens": "2179+40",
+  "model": "gemini-flash-lite-latest"
+ },
+ {
+  "id": "HP1",
+  "type": "false premise",
+  "question": "Why does Naive Bayes need feature scaling?",
+  "expected": "It does not; k-NN does.",
+  "must": [
+   "not|no\\b"
+  ],
+  "page": 31,
+  "label": "Table 6.2.1",
+  "reply": {
+   "answer": "No, Naive Bayes does not need feature scaling. According to the book, Naive Bayes has a feature scaling requirement of no.",
+   "sources": [
+    {
+     "section": "6.2 Naïve Bayes",
+     "page": 31,
+     "type": "table",
+     "label": "Table 6.2.1"
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 2.1,
+  "tokens": "2138+97",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "HP2",
+  "type": "false premise",
+  "question": "Which chapter of the book covers reinforcement learning algorithms in depth?",
+  "expected": "None; reinforcement learning is only defined in section 1.3.",
+  "must": [
+   "no chapter|none|not|only"
+  ],
+  "page": null,
+  "reply": {
+   "answer": "No, the book does not have a chapter covering reinforcement learning in depth; it only mentions reinforcement learning briefly as one of the main learning paradigms in Chapter 1, while chapters 2 through 9 cover linear models, evaluation, supervised learners (nearest neighbours, Naïve Bayes, trees, ensembles, support vector machines, and neural networks), and unsupervised learning.",
+   "sources": [
+    {
+     "section": "Preface",
+     "page": 2,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  },
+  "problems": [],
+  "seconds": 2.4,
+  "tokens": "2632+122",
+  "model": "gemini-3.5-flash-lite"
+ }
+]
