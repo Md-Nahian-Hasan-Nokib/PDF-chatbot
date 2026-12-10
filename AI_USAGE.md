@@ -4,8 +4,8 @@
 
 ## Tools and what they did
 
-- **Claude Code (Claude Opus 5.5)** planned the solution and wrote the code, the figure descriptions, the test questions and the first version of these documents.
-- **TODO: LLM used by the chatbot** (the model in `.env`) answers the questions when the tool runs.
+- **Claude Code (Claude Opus 5.5)** planned the solution and wrote the code, the figure descriptions, the test questions and the first version of these documents, including the test report. It also ran the tests and read the answers.
+- **Google Gemini** (`gemini-3.5-flash-lite`, with `gemini-flash-lite-latest` as backup) writes the answers when the chatbot runs.
 
 ## Who wrote what
 

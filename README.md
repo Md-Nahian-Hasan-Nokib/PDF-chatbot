@@ -2,6 +2,8 @@
 
 A FastAPI chatbot that answers questions about one book, *Machine Learning Essentials* (48 pages). It reads the text, tables, figures and formulas, does calculations in Python, shows where each answer comes from, and says "I don't know" when the book has no answer.
 
+**Test result:** 42 of 42 on the main questions and 20 of 21 on a holdout set. Details and mistakes are in [TEST_REPORT.md](TEST_REPORT.md).
+
 ## How to run it
 
 You need Python 3.10 or newer and one LLM key. Gemini and Groq have free plans.
@@ -11,9 +13,11 @@ python -m venv .venv
 .venv\Scripts\activate            # Linux or Mac: source .venv/bin/activate
 pip install -r requirements.txt
 copy .env.example .env            # Linux or Mac: cp .env.example .env
-# open .env and fill in LLM_API_KEY and LLM_MODEL
+# open .env and paste your key after LLM_API_KEY=
 uvicorn app.main:app --port 8000
 ```
+
+`.env.example` is set up for Gemini. For Groq, OpenAI or Ollama, change `LLM_PROVIDER` and `LLM_MODEL`. I tested only Gemini.
 
 The first start downloads a small embedding model (about 70 MB) and builds the search index. Later starts reuse it.
 
@@ -29,7 +33,7 @@ With Docker: `docker build -t pdfbot .` and then `docker run --env-file .env -p 
 
 | Command | What it does |
 |---|---|
-| `pytest` | 25 fast tests, no LLM key needed |
+| `pytest` | 29 fast tests, no LLM key needed |
 | `python -m app.search "your question"` | shows which chunks a question finds |
 | `python eval/run_eval.py` | asks all test questions and checks the answers |
 | `python eval/run_eval.py --search-only` | checks only the search, no LLM key needed |
@@ -43,7 +47,7 @@ With Docker: `docker build -t pdfbot .` and then `docker run --env-file .env -p 
 | Figure descriptions | Claude Opus 5.5, saved in `data/figures.json` |
 | Embeddings | `BAAI/bge-small-en-v1.5`, runs locally on the CPU |
 | Vector store | FAISS, joined with a BM25 word search |
-| LLM | TODO: model name used for the test report |
+| LLM | Gemini `gemini-3.5-flash-lite`, free plan, with two backup models |
 
 ## Main choices
 
@@ -81,8 +85,11 @@ The reply is always `{"detail": "what went wrong"}`.
 - The figure descriptions are fixed text. A question about a detail that is not in the description gets "I don't know", even if a person could see the answer.
 - The number check is not complete. It accepts whole numbers up to 10 without proof, and it accepts a value that is 100 or 1000 times a known one, because of percentages and thousands of dollars.
 - The quote check proves that the source exists. It does not prove that the conclusion drawn from it is right.
+- Free Gemini models are often overloaded. The tool then tries the next model in `LLM_MODEL`, so some answers take 10 to 30 seconds.
+- The LLM does not reply the same way every time. One or two of 63 questions can change between runs.
+- Questions about what the book does *not* contain ("which chapter covers X in depth?") may get "I don't know".
 - Each question is answered alone. There is no chat history.
-- A calculation needs two LLM calls, so it is slower. On a free plan the limit per minute can make it wait.
+- A calculation needs two LLM calls, so it is slower.
 
 ## Extras
 
