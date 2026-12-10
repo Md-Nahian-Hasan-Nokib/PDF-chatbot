@@ -34,7 +34,7 @@ With Docker: `docker build -t pdfbot .` and then `docker run --env-file .env -p 
 | Command | What it does |
 |---|---|
 | `pytest` | 29 fast tests, no LLM key needed |
-| `python -m app.search "your question"` | shows which chunks a question finds |
+| `python -m app.chat.search "your question"` | shows which chunks a question finds |
 | `python eval/run_eval.py` | asks all test questions and checks the answers |
 | `python eval/run_eval.py --search-only` | checks only the search, no LLM key needed |
 | `python scripts/measure_figures.py` | reads exact values from the plotted curves |

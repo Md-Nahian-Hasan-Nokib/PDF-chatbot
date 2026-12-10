@@ -6,15 +6,15 @@
 Machine_Learning_Essentials.pdf
         |
         v
-app/extract.py     fonts, colours and lines tell what each piece is
+app/pdf/extract.py     fonts, colours and lines tell what each piece is
         |          text | definition | worked example | formula | table | figure
         |          each with its section, page, label and caption
         v
-app/chunker.py     tables, figures, formulas and worked examples stay whole
+app/pdf/chunker.py     tables, figures, formulas and worked examples stay whole
         |          other paragraphs are packed up to 180 words
         |  <------ data/figures.json   saved description of each figure
         v
-app/search.py      embeddings -> FAISS        words -> BM25
+app/chat/search.py      embeddings -> FAISS        words -> BM25
                    155 chunks, saved in index/
 ```
 
@@ -29,17 +29,17 @@ POST /ask {"question": ...}
 app/main.py        checks the input
         |
         v
-app/search.py      FAISS ranking + BM25 ranking -> merged -> best 8 chunks
+app/chat/search.py      FAISS ranking + BM25 ranking -> merged -> best 8 chunks
         |
         v
-app/answer.py      LLM call 1 returns JSON:
+app/chat/answer.py      LLM call 1 returns JSON:
         |            in_book, evidence (quotes), calculations, answer
         |
         +-- in_book is false ------------------------> "I don't know", sources: []
         |
         +-- Python checks the quotes
         |
-        +-- calculations? -> app/calculator.py -> LLM call 2 writes the final answer
+        +-- calculations? -> app/chat/calculator.py -> LLM call 2 writes the final answer
         |
         +-- Python checks the numbers
         |     a check failed: one retry, then -------> "I don't know", sources: []
@@ -51,18 +51,28 @@ The sources are the chunks whose quotes passed the check, not all chunks that we
 
 ## Files
 
-| File | Job |
-|---|---|
-| `app/config.py` | settings from `.env` |
-| `app/extract.py` | PDF to typed elements |
-| `app/chunker.py` | elements to chunks |
-| `app/search.py` | index and hybrid search |
-| `app/calculator.py` | safe arithmetic |
-| `app/llm.py` | LLM client with retries |
-| `app/answer.py` | prompt, checks, final answer |
-| `app/main.py` | API and web page |
-| `data/figures.json` | saved figure descriptions |
-| `eval/` | test questions and the script that checks them |
+```
+app/
+  main.py              API and web page
+  config.py            settings from .env
+  pdf/                 from PDF to chunks
+    extract.py         finds headings, paragraphs, boxes, tables and figures
+    text.py            joins lines, repairs hyphens
+    formulas.py        rebuilds fractions
+    tables.py          finds rows and columns
+    chunker.py         groups everything into chunks
+  chat/                from question to answer
+    search.py          index and hybrid search
+    llm.py             LLM client with retries and backup models
+    calculator.py      safe arithmetic
+    checks.py          are the quotes and numbers real?
+    answer.py          the prompt and the whole process
+  static/index.html    web page
+data/figures.json      saved figure descriptions
+eval/                  test questions, the script that checks them, saved answers
+scripts/               reads exact values from the plotted curves
+tests/                 automated tests, no LLM key needed
+```
 
 ## Example: "House-price model: 70 m², 5 years old. Price?"
 
