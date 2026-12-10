@@ -27,7 +27,8 @@ PROVIDERS = {
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
 LLM_BASE_URL = (os.getenv("LLM_BASE_URL") or PROVIDERS.get(LLM_PROVIDER, "")).rstrip("/")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "").strip()
-LLM_MODEL = os.getenv("LLM_MODEL", "").strip()
-LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS", "60"))
+# One model, or several separated by commas. The next one is used when a model is overloaded.
+LLM_MODELS = [name.strip() for name in os.getenv("LLM_MODEL", "").split(",") if name.strip()]
+LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS", "40"))
 
 MAX_QUESTION_LENGTH = 1000

@@ -1,4 +1,5 @@
 """Fast tests that need no LLM key. The LLM is replaced by canned replies."""
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -115,9 +116,25 @@ def test_llm_error_gives_502(client, monkeypatch):
     assert client.post("/ask", json={"question": "What is bias?"}).status_code == 502
 
 
+def test_overloaded_model_falls_back_to_the_next(monkeypatch):
+    asked = []
+
+    def post(url, json, headers, timeout):
+        asked.append(json["model"])
+        if json["model"] == "busy":
+            return httpx.Response(503, text="high demand")
+        return httpx.Response(200, json={"choices": [{"message": {"content": '{"in_book": false}'}}]})
+
+    monkeypatch.setattr(config, "LLM_MODELS", ["busy", "free"])
+    monkeypatch.setattr(config, "LLM_API_KEY", "key")
+    monkeypatch.setattr(llm.httpx, "post", post)
+    assert llm.ask_json([], llm.Usage()) == {"in_book": False}
+    assert asked == ["busy", "free"]
+
+
 def test_missing_key_gives_503(client, monkeypatch):
     monkeypatch.setattr(config, "LLM_API_KEY", "")
-    monkeypatch.setattr(config, "LLM_MODEL", "some-model")
+    monkeypatch.setattr(config, "LLM_MODELS", ["some-model"])
     monkeypatch.setattr(config, "LLM_PROVIDER", "gemini")
     reply = client.post("/ask", json={"question": "What is bias?"})
     assert reply.status_code == 503 and "LLM_API_KEY" in reply.json()["detail"]

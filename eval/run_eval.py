@@ -65,13 +65,13 @@ def run(client, questions, name):
         problems = check(q, data) if reply.status_code == 200 else [f"HTTP {reply.status_code}: {data['detail']}"]
         score[q["type"]][0] += not problems
         score[q["type"]][1] += 1
-        rows.append({**q, "reply": data, "problems": problems, "seconds": round(seconds, 1), "tokens": reply.headers.get("X-Tokens")})
+        rows.append({**q, "reply": data, "problems": problems, "seconds": round(seconds, 1), "tokens": reply.headers.get("X-Tokens"), "model": reply.headers.get("X-Model")})
         print(f"{'ok  ' if not problems else 'FAIL'} {q['id']:4} {seconds:5.1f}s  {q['question'][:70]}  {'; '.join(problems)}")
     print()
     for kind, (right, total) in score.items():
         print(f"{kind:14} {right}/{total}")
     print(f"{'total':14} {sum(r for r, _ in score.values())}/{len(rows)}")
-    out = config.ROOT / "eval" / "results" / f"{name}_{re.sub(r'[^a-z0-9.]+', '-', config.LLM_MODEL.lower())}.json"
+    out = config.ROOT / "eval" / "results" / f"{name}_{re.sub(r'[^a-z0-9.]+', '-', config.LLM_MODELS[0].lower())}.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Full answers: {out.relative_to(config.ROOT)}")

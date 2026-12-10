@@ -87,6 +87,7 @@ def ask(body: Question, response: Response):
     # Speed and token counts go in headers and in the log, so the JSON keeps the agreed format.
     seconds = time.perf_counter() - started
     response.headers["X-Seconds"] = f"{seconds:.2f}"
+    response.headers["X-Model"] = ",".join(dict.fromkeys(usage.models))
     response.headers["X-Tokens"] = f"{usage.input_tokens}+{usage.output_tokens}"
     log.info(
         "%.2fs (LLM %.2fs, %d calls, %d+%d tokens) %s",
@@ -109,7 +110,7 @@ def health():
     except LLMError as error:
         problem = problem or str(error)
     chunks = len(state["index"].chunks) if state["index"] else 0
-    return {"status": "error" if problem else "ok", "problem": problem, "chunks": chunks, "model": config.LLM_MODEL}
+    return {"status": "error" if problem else "ok", "problem": problem, "chunks": chunks, "models": config.LLM_MODELS}
 
 
 @lru_cache(maxsize=64)

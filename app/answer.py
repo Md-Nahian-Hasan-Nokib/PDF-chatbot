@@ -145,6 +145,8 @@ def check_evidence(evidence, chunks):
                 break
         else:
             log.info("Quote not found in the excerpts: %s", quote)
+    # Exercises only ask. They are not a source when a real one was found as well.
+    used = [c for c in used if not c.section.endswith("Exercises")] or used
     if not used:
         return [], ["No quote in \"evidence\" was found in the excerpts. Copy the words exactly, or set in_book to false."]
     return used, []
