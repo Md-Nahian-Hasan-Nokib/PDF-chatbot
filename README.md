@@ -21,6 +21,8 @@ uvicorn app.main:app --port 8000
 
 The first start downloads a small embedding model (about 70 MB) and builds the search index. Later starts reuse it.
 
+These links work only while the server is running on your computer:
+
 - Web page: http://localhost:8000
 - API documentation: http://localhost:8000/docs
 
