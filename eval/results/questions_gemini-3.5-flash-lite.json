@@ -10,7 +10,7 @@
   ],
   "page": 24,
   "reply": {
-   "answer": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training, making the model appear far better than it really is. The classic example given is calculating feature averages for scaling on the full dataset before splitting it.",
+   "answer": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training, which makes a model appear far better than it really is. The classic example given is calculating feature averages for scaling on the full dataset before splitting it.",
    "sources": [
     {
      "section": "5.1 Splitting the Data",
@@ -21,8 +21,8 @@
    ]
   },
   "problems": [],
-  "seconds": 5.7,
-  "tokens": "1743+146",
+  "seconds": 1.8,
+  "tokens": "1868+122",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -36,7 +36,7 @@
   ],
   "page": 34,
   "reply": {
-   "answer": "A bootstrap sample leaves out about a third of the examples, and those examples are called out-of-bag examples. These are examples that do not appear at all when drawing examples at random with replacement.",
+   "answer": "A bootstrap sample leaves out about a third of the examples, and those examples are called out-of-bag examples. A bootstrap sample draws examples at random with replacement, meaning some appear multiple times while approximately one-third are omitted.",
    "sources": [
     {
      "section": "7.2 Ensemble Methods",
@@ -47,8 +47,8 @@
    ]
   },
   "problems": [],
-  "seconds": 2.2,
-  "tokens": "2103+114",
+  "seconds": 1.7,
+  "tokens": "2180+105",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -61,7 +61,7 @@
   ],
   "page": 38,
   "reply": {
-   "answer": "A single perceptron cannot solve the XOR problem because the problem requires a model to output yes when exactly one of two binary inputs is on, and no single straight line can separate these cases.",
+   "answer": "A single perceptron cannot solve the XOR problem because no single straight line can separate the cases where exactly one of two binary inputs is on.",
    "sources": [
     {
      "section": "8.1 From Neurons to Networks",
@@ -72,8 +72,8 @@
    ]
   },
   "problems": [],
-  "seconds": 7.9,
-  "tokens": "1771+89",
+  "seconds": 1.8,
+  "tokens": "1988+79",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -87,7 +87,7 @@
   ],
   "page": 44,
   "reply": {
-   "answer": "A hard assignment places each example in exactly one cluster, whereas a soft assignment gives each example a degree of membership in every cluster (such as a percentage or responsibility for each cluster).",
+   "answer": "A hard assignment places each example in exactly one cluster, whereas a soft assignment gives each example a degree of membership in every cluster.",
    "sources": [
     {
      "section": "9.2 Gaussian Mixture Models",
@@ -98,9 +98,9 @@
    ]
   },
   "problems": [],
-  "seconds": 8.2,
-  "tokens": "1734+143",
-  "model": "gemini-3.5-flash-lite"
+  "seconds": 3.3,
+  "tokens": "1811+91",
+  "model": "gemini-flash-lite-latest"
  },
  {
   "id": "T5",
@@ -123,8 +123,8 @@
    ]
   },
   "problems": [],
-  "seconds": 7.7,
-  "tokens": "2217+58",
+  "seconds": 1.5,
+  "tokens": "2294+58",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -138,8 +138,14 @@
   ],
   "page": null,
   "reply": {
-   "answer": "The book states that hyperparameters must never be chosen using the final test data; instead, they are chosen by comparing performance on held-out validation data.",
+   "answer": "The book states that the test set must be kept completely untouched until all modeling decisions have been made, and that hyperparameters should be chosen by comparing performance on held-out validation data rather than the final test data. Using the test set to pick hyperparameters violates this rule and invalidates the test set as an unbiased estimate of performance on new data.",
    "sources": [
+    {
+     "section": "5.1 Splitting the Data",
+     "page": 24,
+     "type": "text",
+     "label": ""
+    },
     {
      "section": "1.6 Parameters and Hyperparameters",
      "page": 8,
@@ -149,9 +155,9 @@
    ]
   },
   "problems": [],
-  "seconds": 1.5,
-  "tokens": "1999+84",
-  "model": "gemini-3.5-flash-lite"
+  "seconds": 4.5,
+  "tokens": "1989+171",
+  "model": "gemini-flash-lite-latest"
  },
  {
   "id": "T7",
@@ -164,7 +170,7 @@
   ],
   "page": 21,
   "reply": {
-   "answer": "An unregularised logistic regression keeps increasing its weights indefinitely, becoming overconfident. A regularisation penalty prevents this.",
+   "answer": "On linearly separable data, an unregularised logistic regression keeps increasing its weights indefinitely, becoming overconfident. A regularisation penalty prevents this.",
    "sources": [
     {
      "section": "4.2 Training a Classifier",
@@ -175,9 +181,9 @@
    ]
   },
   "problems": [],
-  "seconds": 12.8,
-  "tokens": "3876+186",
-  "model": "gemini-3.5-flash-lite,gemini-flash-lite-latest"
+  "seconds": 1.9,
+  "tokens": "2003+87",
+  "model": "gemini-3.5-flash-lite"
  },
  {
   "id": "T8",
@@ -191,7 +197,7 @@
   ],
   "page": 35,
   "reply": {
-   "answer": "The three gradient boosting implementations named by the book are XGBoost, LightGBM, and CatBoost. These popular implementations frequently deliver the best accuracy on tabular data.",
+   "answer": "The three gradient boosting implementations named by the book are XGBoost, LightGBM, and CatBoost.",
    "sources": [
     {
      "section": "7.2 Ensemble Methods",
@@ -202,8 +208,8 @@
    ]
   },
   "problems": [],
-  "seconds": 1.9,
-  "tokens": "2061+88",
+  "seconds": 1.6,
+  "tokens": "2349+76",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -222,7 +228,7 @@
   "page": 47,
   "label": "Table A.1.1",
   "reply": {
-   "answer": "The algorithms that are slow to scale to big data are k-nearest neighbours and kernel SVM, as they are best suited for small, low-dimensional data and medium-sized, high-dimensional data respectively.",
+   "answer": "The algorithms that are slow to scale to big data are k-nearest neighbours and kernel SVM. These are identified in the algorithm selection guide as scaling slowly to big data.",
    "sources": [
     {
      "section": "A.1 Algorithm Selection Guide",
@@ -233,8 +239,8 @@
    ]
   },
   "problems": [],
-  "seconds": 1.5,
-  "tokens": "2283+127",
+  "seconds": 1.8,
+  "tokens": "2360+116",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -251,7 +257,7 @@
   "page": 47,
   "label": "Table A.1.1",
   "reply": {
-   "answer": "Linear / logistic regression is the algorithm that is highly interpretable and also needs feature scaling.",
+   "answer": "Linear and logistic regression are the only algorithms listed as both highly interpretable and needing feature scaling. Kernel SVMs, neural networks, and k-nearest neighbours need feature scaling but have low or medium interpretability, while decision trees are highly interpretable but do not need feature scaling.",
    "sources": [
     {
      "section": "A.1 Algorithm Selection Guide",
@@ -262,9 +268,9 @@
    ]
   },
   "problems": [],
-  "seconds": 19.3,
-  "tokens": "4992+182",
-  "model": "gemini-flash-lite-latest,gemini-3.5-flash-lite"
+  "seconds": 2.6,
+  "tokens": "2620+281",
+  "model": "gemini-3.5-flash-lite"
  },
  {
   "id": "B3",
@@ -279,7 +285,7 @@
   "page": 6,
   "label": "Table 1.2.1",
   "reply": {
-   "answer": "In the toy housing dataset, House 3 is the oldest at 32 years of age, and its price is $190,000.",
+   "answer": "House 3 is the oldest, with an age of 32 years, and its price is 190 thousand dollars.",
    "sources": [
     {
      "section": "1.2 Data, Features and Targets",
@@ -290,8 +296,8 @@
    ]
   },
   "problems": [],
-  "seconds": 6.9,
-  "tokens": "2262+92",
+  "seconds": 2.2,
+  "tokens": "2327+184",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -308,7 +314,7 @@
   "page": 28,
   "label": "Table 5.5.1",
   "reply": {
-   "answer": "The diagnosis is overfitting (high variance). To address this, you can use more data, apply regularisation, use a simpler model, use early stopping, or apply data augmentation.",
+   "answer": "The diagnosis is overfitting (high variance). To address this, you can use more data, regularisation, a simpler model, early stopping, or augmentation.",
    "sources": [
     {
      "section": "5.5 Diagnosing Problems",
@@ -319,8 +325,8 @@
    ]
   },
   "problems": [],
-  "seconds": 3.4,
-  "tokens": "1833+94",
+  "seconds": 1.5,
+  "tokens": "1898+86",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -335,7 +341,7 @@
   "page": 30,
   "label": "Table 6.1.1",
   "reply": {
-   "answer": "The Hamming distance suits binary codes. It counts the number of positions that differ between two values.",
+   "answer": "The Hamming distance measure suits binary codes. It counts the number of positions that differ between two binary codes or categorical data items.",
    "sources": [
     {
      "section": "6.1 k-Nearest Neighbours",
@@ -346,8 +352,8 @@
    ]
   },
   "problems": [],
-  "seconds": 9.2,
-  "tokens": "2261+100",
+  "seconds": 1.5,
+  "tokens": "2102+104",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -362,7 +368,7 @@
   "page": 35,
   "label": "Table 7.2.1",
   "reply": {
-   "answer": "Boosting uses shallow trees, and gradient boosting needs early stopping. Bagging uses deep trees and has a low risk of overfitting.",
+   "answer": "Boosting uses shallow trees, and gradient boosting needs early stopping. Boosting uses shallow trees as base learners, whereas bagging or random forests use deep trees. Additionally, boosting has a higher risk of overfitting and needs early stopping, while bagging has a low risk of overfitting.",
    "sources": [
     {
      "section": "7.2 Ensemble Methods",
@@ -373,9 +379,9 @@
    ]
   },
   "problems": [],
-  "seconds": 9.6,
-  "tokens": "1844+90",
-  "model": "gemini-3.5-flash-lite"
+  "seconds": 3.1,
+  "tokens": "1909+117",
+  "model": "gemini-flash-lite-latest"
  },
  {
   "id": "B7",
@@ -389,7 +395,7 @@
   "page": 36,
   "label": "Table 7.3.1",
   "reply": {
-   "answer": "The settings to tune for a polynomial kernel are degree and C. These settings are used because the polynomial kernel builds boundaries from feature interactions.",
+   "answer": "The settings to tune for a polynomial kernel are degree and C. The book states that polynomial kernels build boundaries from feature interactions and require tuning the degree and C.",
    "sources": [
     {
      "section": "7.3 Support Vector Machines",
@@ -400,8 +406,8 @@
    ]
   },
   "problems": [],
-  "seconds": 5.4,
-  "tokens": "1897+72",
+  "seconds": 2.0,
+  "tokens": "1962+85",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -427,8 +433,8 @@
    ]
   },
   "problems": [],
-  "seconds": 2.1,
-  "tokens": "2021+97",
+  "seconds": 9.4,
+  "tokens": "2098+81",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -442,7 +448,7 @@
   "page": 33,
   "label": "Figure 7.1.1",
   "reply": {
-   "answer": "No, the loan should be rejected because an applicant with an income above 40k and a debt ratio of 0.5 (which is above 0.45) falls into the rule that leads to rejection.",
+   "answer": "No, the loan application is rejected because the income is above 40k and the debt ratio is 0.5, which is above 0.45.",
    "sources": [
     {
      "section": "7.1 Decision Trees",
@@ -453,8 +459,8 @@
    ]
   },
   "problems": [],
-  "seconds": 7.0,
-  "tokens": "2017+98",
+  "seconds": 1.4,
+  "tokens": "2094+89",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -471,7 +477,7 @@
   "page": 33,
   "label": "Figure 7.1.1",
   "reply": {
-   "answer": "The loan tree decides to approve the application. The book's rules state that if income is not above 40k (35k is not above 40k) and the applicant has a guarantor, the decision is to approve.",
+   "answer": "The loan tree decides to approve the loan. The applicant's income of 35k is not above 40k (leading to the 'no' branch of the root question), and since they have a guarantor, the next question leads to the 'Approve' leaf.",
    "sources": [
     {
      "section": "7.1 Decision Trees",
@@ -482,8 +488,8 @@
    ]
   },
   "problems": [],
-  "seconds": 5.0,
-  "tokens": "3980+217",
+  "seconds": 1.6,
+  "tokens": "1864+127",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -498,7 +504,7 @@
   "page": 27,
   "label": "Figure 5.3.1",
   "reply": {
-   "answer": "The k-NN classifier with k = 15 has the higher AUC in the ROC figure. The two AUC values are 0.95 for the k-NN classifier and 0.86 for logistic regression.",
+   "answer": "The k-NN classifier with k = 15 has the higher AUC. The two AUC values are 0.95 for k-NN and 0.86 for logistic regression.",
    "sources": [
     {
      "section": "5.3 Measuring Classification Performance",
@@ -509,9 +515,9 @@
    ]
   },
   "problems": [],
-  "seconds": 6.6,
-  "tokens": "2031+112",
-  "model": "gemini-3.5-flash-lite"
+  "seconds": 12.1,
+  "tokens": "2108+147",
+  "model": "gemini-flash-lite-latest"
  },
  {
   "id": "F4",
@@ -524,7 +530,7 @@
   "page": 27,
   "label": "Figure 5.5.1",
   "reply": {
-   "answer": "Early stopping happens at about epoch 76 in the loss curve figure, which is the point where the validation loss reaches its minimum and before the widening gap between training and validation loss signals overfitting.",
+   "answer": "Early stopping happens at about epoch 76. At this point, the validation loss is at its lowest before it starts to rise again and the gap between training and validation loss widens.",
    "sources": [
     {
      "section": "5.5 Diagnosing Problems",
@@ -535,9 +541,9 @@
    ]
   },
   "problems": [],
-  "seconds": 5.7,
-  "tokens": "2394+96",
-  "model": "gemini-3.5-flash-lite"
+  "seconds": 27.3,
+  "tokens": "2471+95",
+  "model": "gemini-flash-lite-latest"
  },
  {
   "id": "F5",
@@ -551,7 +557,7 @@
   "page": 16,
   "label": "Figure 3.2.1",
   "reply": {
-   "answer": "The equation of the least-squares line fitted to the 30 observations is y = 1.91x + 3.43. This equation has a slope (weight) of 1.91 and an intercept of 3.43.",
+   "answer": "The equation of the fitted least-squares line is y = 1.91x + 3.43, as given in the legend of Figure 3.2.1.",
    "sources": [
     {
      "section": "3.2 Fitting by Least Squares",
@@ -562,9 +568,9 @@
    ]
   },
   "problems": [],
-  "seconds": 6.6,
-  "tokens": "1919+113",
-  "model": "gemini-3.5-flash-lite"
+  "seconds": 10.0,
+  "tokens": "1996+97",
+  "model": "gemini-flash-lite-latest"
  },
  {
   "id": "F6",
@@ -578,7 +584,7 @@
   "page": 13,
   "label": "Figure 2.3.1",
   "reply": {
-   "answer": "The two learning rates compared are 0.1 and 0.6. The learning rate of 0.6 is the one that causes the path to zig-zag.",
+   "answer": "The two learning rates compared in the gradient descent picture are 0.1 and 0.6, and the learning rate of 0.6 is the one that zig-zags.",
    "sources": [
     {
      "section": "2.3 Optimisation",
@@ -589,8 +595,8 @@
    ]
   },
   "problems": [],
-  "seconds": 6.6,
-  "tokens": "2102+85",
+  "seconds": 1.9,
+  "tokens": "2170+132",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -605,7 +611,7 @@
   "page": 8,
   "label": "Figure 1.5.1",
   "reply": {
-   "answer": "In the workflow diagram, the final test set check comes directly after tuning the hyperparameters, and new data goes back to collecting and cleaning data.",
+   "answer": "The step that comes directly after tuning hyperparameters is the final test set check, and new data goes back to the collect and clean data step.",
    "sources": [
     {
      "section": "1.5 The Machine Learning Workflow",
@@ -616,9 +622,9 @@
    ]
   },
   "problems": [],
-  "seconds": 14.2,
-  "tokens": "3833+310",
-  "model": "gemini-flash-lite-latest,gemini-3.5-flash-lite"
+  "seconds": 1.5,
+  "tokens": "1892+75",
+  "model": "gemini-3.5-flash-lite"
  },
  {
   "id": "F8",
@@ -631,7 +637,7 @@
   "page": 36,
   "label": "Figure 7.3.1",
   "reply": {
-   "answer": "Three support vectors are circled in the maximum-margin figure: one blue and two red.",
+   "answer": "There are three support vectors circled in the maximum-margin figure: one blue and two red.",
    "sources": [
     {
      "section": "7.3 Support Vector Machines",
@@ -642,8 +648,8 @@
    ]
   },
   "problems": [],
-  "seconds": 2.8,
-  "tokens": "1809+86",
+  "seconds": 1.4,
+  "tokens": "1886+72",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -656,7 +662,7 @@
   ],
   "page": 16,
   "reply": {
-   "answer": "Using the house-price model from the book, which has an intercept of 40, a weight of 2.1 on area in square metres, and a weight of -1.5 on age in years, the predicted price for a 70 m² house aged 5 years is 40 + 2.1 * 70 - 1.5 * 5 = 179.5 thousand dollars (or $179,500).\n\nWorking (calculated in Python):\nprice = 40 + 2.1 * 70 - 1.5 * 5 = 179.5",
+   "answer": "Using the house-price model with an intercept of 40, a weight of 2.1 on area, and a weight of -1.5 on age, the predicted price is 40 + 2.1*70 - 1.5*5 = 179.5 thousand dollars.\n\nWorking (calculated in Python):\npredicted_price = 40 + 2.1 * 70 - 1.5 * 5 = 179.5",
    "sources": [
     {
      "section": "3.2 Fitting by Least Squares",
@@ -667,8 +673,8 @@
    ]
   },
   "problems": [],
-  "seconds": 4.4,
-  "tokens": "4609+401",
+  "seconds": 5.4,
+  "tokens": "4730+255",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -682,7 +688,7 @@
   ],
   "page": 26,
   "reply": {
-   "answer": "The precision is 31.7% and the recall is 95%. Using the formulas from the book, precision is calculated as true positives divided by all flagged transactions (95 / 300), and recall is calculated as true positives divided by total actual positive cases (95 / 100).\n\nWorking (calculated in Python):\ntotal_positives = 100 = 100\nflagged = 300 = 300\ntrue_positives = 95 = 95\nprecision_pct = (true_positives / flagged) * 100 = 31.6667\nrecall_pct = (true_positives / total_positives) * 100 = 95",
+   "answer": "Precision is 0.32 and recall is 0.95. Using the formula from the table for precision (TP / (TP + FP)) with 95 true positives and 300 total flagged transactions gives 95 / 300 = 0.3167, and using the formula for recall (TP / (TP + FN)) with 95 true positives and 100 total actual frauds from the worked example gives 95 / 100 = 0.95.\n\nWorking (calculated in Python):\nprecision = 95 / 300 = 0.3167\nrecall = 95 / total_fraud = 0.95",
    "sources": [
     {
      "section": "5.3 Measuring Classification Performance",
@@ -698,9 +704,11 @@
     }
    ]
   },
-  "problems": [],
-  "seconds": 11.4,
-  "tokens": "4798+419",
+  "problems": [
+   "missing: 31\\.[67]|0\\.317|32 ?%"
+  ],
+  "seconds": 7.0,
+  "tokens": "7468+589",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -713,15 +721,20 @@
   ],
   "page": 11,
   "reply": {
-   "answer": "I don't know. The book does not contain the answer to this question.",
-   "sources": []
+   "answer": "About 68% of positive results are true cases if the disease affects 10% of people. Using the medical test example where 1,000 out of 10,000 people are ill and 9,000 are healthy, 950 ill people test positive and 450 healthy people falsely test positive, yielding 1,400 total positive results of which 950 are true cases (950 / 1,400 multiplied by 100).\n\nWorking (calculated in Python):\nill = total_pop * 0.10 = 1,000\nhealthy = total_pop - ill = 9,000\ntrue_pos = ill * 0.95 = 950\nfalse_pos = healthy * 0.05 = 450\ntotal_pos = true_pos + false_pos = 1,400\nfraction_true = (true_pos / total_pos) * 100 = 67.8571",
+   "sources": [
+    {
+     "section": "2.2 Probability and Uncertainty",
+     "page": 11,
+     "type": "text",
+     "label": ""
+    }
+   ]
   },
-  "problems": [
-   "said I don't know"
-  ],
-  "seconds": 9.6,
-  "tokens": "2010+57",
-  "model": "gemini-3.5-flash-lite"
+  "problems": [],
+  "seconds": 15.3,
+  "tokens": "4738+474",
+  "model": "gemini-3.5-flash-lite,gemini-flash-lite-latest"
  },
  {
   "id": "C4",
@@ -734,7 +747,7 @@
   "page": 16,
   "label": "Figure 3.2.1",
   "reply": {
-   "answer": "Using the fitted line equation from the book, $y = 1.91x + 3.43$, and substituting $x = 7$ into it gives $1.91 \times 7 + 3.43 = 16.8$.\n\nWorking (calculated in Python):\ny_pred = 1.91 * 7 + 3.43 = 16.8",
+   "answer": "Using the linear regression equation y = 1.91x + 3.43 from Figure 3.2.1, the prediction for x = 7 is calculated as 1.91 * 7 + 3.43, which equals 16.8.\n\nWorking (calculated in Python):\nprediction = 1.91 * 7 + 3.43 = 16.8",
    "sources": [
     {
      "section": "3.2 Fitting by Least Squares",
@@ -745,8 +758,8 @@
    ]
   },
   "problems": [],
-  "seconds": 47.6,
-  "tokens": "5257+264",
+  "seconds": 5.4,
+  "tokens": "5423+243",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -759,15 +772,20 @@
   ],
   "page": 20,
   "reply": {
-   "answer": "I don't know. The book does not contain the answer to this question.",
-   "sources": []
+   "answer": "Logistic regression gives a probability of about 0.8808 for a score of z = 2. This is calculated using the sigmoid function from Equation 4.1.1, sigmoid(z) = 1 / (1 + exp(-z)), with z = 2.\n\nWorking (calculated in Python):\nprob = 1 / (1 + exp(-2)) = 0.8808",
+   "sources": [
+    {
+     "section": "4.1 Logistic Regression",
+     "page": 20,
+     "type": "formula",
+     "label": ""
+    }
+   ]
   },
-  "problems": [
-   "said I don't know"
-  ],
-  "seconds": 15.0,
-  "tokens": "1928+65",
-  "model": "gemini-flash-lite-latest"
+  "problems": [],
+  "seconds": 19.3,
+  "tokens": "4229+198",
+  "model": "gemini-3.5-flash-lite,gemini-flash-lite-latest"
  },
  {
   "id": "C6",
@@ -779,7 +797,7 @@
   ],
   "page": 21,
   "reply": {
-   "answer": "The odds of default change by a factor of about 3.375. Using the rule from the logistic model where each additional late payment multiplies the odds by about 1.5, three extra late payments multiply the odds by 1.5 cubed, which is 1.5 ** 3 = 3.375.\n\nWorking (calculated in Python):\nodds_factor = 1.5 ** 3 = 3.375",
+   "answer": "Using the logistic model for loan default from the book, raising the number of late payments by one unit multiplies the odds of default by about 1.5. Applying this to 3 extra late payments, the odds are multiplied by a factor of 1.5 to the power of 3, which equals about 3.375.\n\nWorking (calculated in Python):\nodds_factor = 1.5 ** 3 = 3.375",
    "sources": [
     {
      "section": "4.2 Training a Classifier",
@@ -790,8 +808,8 @@
    ]
   },
   "problems": [],
-  "seconds": 7.5,
-  "tokens": "6853+466",
+  "seconds": 12.0,
+  "tokens": "4489+232",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -804,7 +822,7 @@
   ],
   "page": 16,
   "reply": {
-   "answer": "Using the house-price model from the book, the predicted price for a 150 m² house aged 10 years is calculated as 40 + 2.1 * 150 - 1.5 * 10 = 340 thousand dollars. Since the house actually sold for $325,000 (or 325 thousand dollars), the residual (true target minus the model's prediction) is 325 - 340 = -15 thousand dollars.\n\nWorking (calculated in Python):\nprediction = 40 + 2.1 * 150 - 1.5 * 10 = 340\nresidual = 325 - prediction = -15",
+   "answer": "Using the house-price model from the book, which has an intercept of 40, a weight of 2.1 on area in square metres, and a weight of -1.5 on age in years, the prediction for a 150 m2 house aged 10 years is calculated as 40 + 2.1 * 150 - 1.5 * 10 = 340 thousand dollars. The residual is the difference between its true target and the model's prediction, which is 325 - 340 = -15 thousand dollars.\n\nWorking (calculated in Python):\nprediction = 40 + 2.1*150 - 1.5*10 = 340\nresidual = 325 - prediction = -15",
    "sources": [
     {
      "section": "3.2 Fitting by Least Squares",
@@ -821,9 +839,9 @@
    ]
   },
   "problems": [],
-  "seconds": 3.5,
-  "tokens": "4895+457",
-  "model": "gemini-3.5-flash-lite"
+  "seconds": 18.0,
+  "tokens": "5096+341",
+  "model": "gemini-flash-lite-latest,gemini-3.5-flash-lite"
  },
  {
   "id": "C8",
@@ -835,7 +853,7 @@
   ],
   "page": 13,
   "reply": {
-   "answer": "Using the gradient descent formula from the book (new weights = old weights − learning rate × gradient), with the old weight 0.8, learning rate 0.1, and gradient 2, the calculation is 0.8 - 0.1 * 2, resulting in a new weight of 0.6.\n\nWorking (calculated in Python):\nnew_weight = 0.8 - 0.1 * 2 = 0.6",
+   "answer": "Using the gradient descent definition from the book (new weights = old weights - learning rate x gradient), we substitute the old weight of 0.8, learning rate of 0.1, and gradient of 2 into the formula: 0.8 - 0.1 * 2. This gives a new weight of 0.6.\n\nWorking (calculated in Python):\nnew_weight = 0.8 - 0.1 * 2 = 0.6",
    "sources": [
     {
      "section": "2.3 Optimisation",
@@ -846,9 +864,9 @@
    ]
   },
   "problems": [],
-  "seconds": 8.9,
-  "tokens": "3883+175",
-  "model": "gemini-3.5-flash-lite"
+  "seconds": 9.0,
+  "tokens": "4363+179",
+  "model": "gemini-3.5-flash-lite,gemini-flash-lite-latest"
  },
  {
   "id": "N1",
@@ -861,8 +879,8 @@
    "sources": []
   },
   "problems": [],
-  "seconds": 11.3,
-  "tokens": "1702+38",
+  "seconds": 6.9,
+  "tokens": "1755+38",
   "model": "gemini-flash-lite-latest"
  },
  {
@@ -876,8 +894,8 @@
    "sources": []
   },
   "problems": [],
-  "seconds": 1.9,
-  "tokens": "2046+38",
+  "seconds": 2.6,
+  "tokens": "2123+38",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -891,8 +909,8 @@
    "sources": []
   },
   "problems": [],
-  "seconds": 4.7,
-  "tokens": "2441+39",
+  "seconds": 9.0,
+  "tokens": "2518+35",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -906,8 +924,8 @@
    "sources": []
   },
   "problems": [],
-  "seconds": 2.5,
-  "tokens": "1954+40",
+  "seconds": 1.4,
+  "tokens": "1876+37",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -921,9 +939,9 @@
    "sources": []
   },
   "problems": [],
-  "seconds": 18.2,
-  "tokens": "2396+37",
-  "model": "gemini-3.5-flash-lite"
+  "seconds": 11.6,
+  "tokens": "2581+48",
+  "model": "gemini-flash-lite-latest"
  },
  {
   "id": "N6",
@@ -936,8 +954,8 @@
    "sources": []
   },
   "problems": [],
-  "seconds": 1.9,
-  "tokens": "2465+36",
+  "seconds": 1.8,
+  "tokens": "2520+38",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -952,7 +970,7 @@
   "page": 18,
   "label": "Table 3.5.1",
   "reply": {
-   "answer": "No, ridge regression rarely sets any weight exactly to zero. According to the comparison table, unlike lasso regression, ridge regression does not set weights to exactly zero.",
+   "answer": "No, ridge regression does not set weights to exactly zero. According to the book, ridge regression shrinks all weights smoothly towards zero but rarely sets any weight exactly to zero.",
    "sources": [
     {
      "section": "3.5 Regularisation",
@@ -968,9 +986,11 @@
     }
    ]
   },
-  "problems": [],
-  "seconds": 7.1,
-  "tokens": "1958+96",
+  "problems": [
+   "missing: lasso"
+  ],
+  "seconds": 1.5,
+  "tokens": "2023+106",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -994,8 +1014,8 @@
    ]
   },
   "problems": [],
-  "seconds": 14.3,
-  "tokens": "1871+87",
+  "seconds": 2.2,
+  "tokens": "2008+87",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -1009,7 +1029,7 @@
   ],
   "page": 26,
   "reply": {
-   "answer": "No, 99% accuracy does not prove a fraud detector works. A useless model that never flags anything can achieve 99% accuracy while having 0% recall because fraud data is heavily imbalanced.",
+   "answer": "No, 99% accuracy does not prove a fraud detector works because a useless model that never flags anything can still achieve 99.0% accuracy with 0% recall. On imbalanced data, accuracy can be misleading, so recall must be used to ensure that positive cases are actually being found.",
    "sources": [
     {
      "section": "5.3 Measuring Classification Performance",
@@ -1020,8 +1040,8 @@
    ]
   },
   "problems": [],
-  "seconds": 3.1,
-  "tokens": "2022+111",
+  "seconds": 1.5,
+  "tokens": "2055+120",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -1036,7 +1056,7 @@
   "page": 27,
   "label": "Figure 5.3.1",
   "reply": {
-   "answer": "No, the book states that k-NN is the better classifier than logistic regression because its ROC curve is closer to the top-left corner and its AUC is higher.",
+   "answer": "No, the book states the opposite: k-NN beats logistic regression because its ROC curve is closer to the top-left corner and its AUC is higher.",
    "sources": [
     {
      "section": "5.3 Measuring Classification Performance",
@@ -1050,8 +1070,8 @@
    "missing: 0\\.95",
    "missing: 0\\.86"
   ],
-  "seconds": 3.0,
-  "tokens": "2188+92",
+  "seconds": 9.0,
+  "tokens": "2194+110",
   "model": "gemini-3.5-flash-lite"
  }
 ]
