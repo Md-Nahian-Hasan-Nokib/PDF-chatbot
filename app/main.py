@@ -11,10 +11,10 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field, field_validator
 
 from app import config
-from app.answer import answer_question
-from app.extract import PdfError
-from app.llm import LLMError, LLMNotConfigured, check_configuration
-from app.search import load_index
+from app.chat.answer import answer_question
+from app.chat.llm import LLMError, LLMNotConfigured, check_configuration
+from app.chat.search import load_index
+from app.pdf.extract import PdfError
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -134,4 +134,4 @@ def picture(page: int, label: str = ""):
 
 @app.get("/", include_in_schema=False)
 def web_page():
-    return FileResponse(config.ROOT / "app" / "page.html")
+    return FileResponse(config.ROOT / "app" / "static" / "index.html")

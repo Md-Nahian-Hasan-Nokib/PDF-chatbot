@@ -1,4 +1,4 @@
-"""Step 2: group the extracted elements into chunks.
+"""Group the extracted elements into chunks.
 
 The book is written as short, titled paragraphs, so we cut where the author cut:
 
@@ -13,14 +13,14 @@ from dataclasses import asdict, dataclass
 
 from app import config
 
-WHOLE = {"table", "figure", "formula", "example"}  # always a chunk of their own
-SOURCE_TYPE = {"table": "table", "figure": "figure", "formula": "formula"}  # everything else is "text"
+WHOLE = {"table", "figure", "formula", "example"}
+SOURCE_TYPE = {"table": "table", "figure": "figure", "formula": "formula"}
 
 
 @dataclass
 class Chunk:
     id: int
-    type: str  # text, table, figure or formula, as in the API answer
+    type: str  # text, table, figure or formula
     section: str
     page: int
     label: str

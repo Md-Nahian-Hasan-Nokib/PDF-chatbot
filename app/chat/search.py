@@ -1,10 +1,10 @@
-"""Step 3: store the chunks in FAISS and find the best ones for a question.
+"""Store the chunks in FAISS and find the best ones for a question.
 
 We run two searches and merge them:
   * meaning: bge-small embeddings in FAISS, finds "big data" for "very large datasets";
   * words:   BM25, finds exact terms and numbers such as "DBSCAN", "AUC" or "0.45".
 
-Run `python -m app.search` to build the index, or `python -m app.search "question"`
+Run `python -m app.chat.search` to build the index, or add a question in quotes
 to see which chunks a question finds.
 """
 import hashlib
@@ -19,8 +19,8 @@ from fastembed import TextEmbedding
 from rank_bm25 import BM25Okapi
 
 from app import config
-from app.chunker import Chunk, make_chunks
-from app.extract import extract
+from app.pdf.chunker import Chunk, make_chunks
+from app.pdf.extract import extract
 
 log = logging.getLogger("pdfbot")
 
@@ -40,7 +40,7 @@ class SearchIndex:
     def __init__(self, chunks, vectors, embedder):
         self.chunks = chunks
         self.embedder = embedder
-        self.faiss = faiss.IndexFlatIP(vectors.shape[1])  # inner product of unit vectors = cosine
+        self.faiss = faiss.IndexFlatIP(vectors.shape[1])
         self.faiss.add(vectors)
         self.bm25 = BM25Okapi([tokenize(c.search_text()) for c in chunks])
 
@@ -57,7 +57,7 @@ class SearchIndex:
             for rank, chunk_id in enumerate(ranking):
                 scores[int(chunk_id)] = scores.get(int(chunk_id), 0) + 1 / (60 + rank)
 
-        # If the question names "Table 3.5.1", that table must be in the result.
+        # A table or figure named in the question must be in the result.
         named = {f"{'Table' if m[0].lower() == 'table' else 'Figure'} {m[1].upper()}" for m in LABEL.findall(question)}
         for chunk in self.chunks:
             if chunk.label and chunk.label in named:
@@ -70,7 +70,7 @@ class SearchIndex:
 def _fingerprint():
     """Changes when the book, the figure texts, the code or the settings change."""
     digest = hashlib.sha256(f"{config.MAX_CHUNK_WORDS}|{config.EMBEDDING_MODEL}".encode())
-    code = [config.ROOT / "app" / name for name in ("extract.py", "chunker.py")]
+    code = sorted((config.ROOT / "app" / "pdf").glob("*.py"))
     for path in [config.PDF_PATH, config.FIGURES_PATH, *code]:
         digest.update(path.read_bytes() if path.exists() else b"missing")
     return digest.hexdigest()

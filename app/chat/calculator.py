@@ -1,4 +1,4 @@
-"""Step 5a: do the arithmetic in Python, never in the LLM.
+"""Do the arithmetic in Python, never in the LLM.
 
 The LLM only writes the expression, for example "40 + 2.1*70 - 1.5*5".
 We parse it and allow numbers, + - * / **, brackets, a few maths functions and the
