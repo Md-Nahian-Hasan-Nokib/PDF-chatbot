@@ -90,6 +90,11 @@ def test_number_from_nowhere_is_rejected():
     assert answer.unsupported_numbers("Precision is 31%.", ["95 of 300"], results) == ["31"]
 
 
+def test_working_shows_only_the_values_it_uses():
+    steps = run_steps([{"name": "all", "expression": "100"}, {"name": "unused", "expression": "7"}, {"name": "r", "expression": "95/all"}])
+    assert answer.show_working(steps) == "all = 100\nr = 95/all = 0.95"
+
+
 def test_exercise_is_not_proof(client):
     chunks = main.state["index"].chunks
     exercise = next(c for c in chunks if "flags 300 transactions" in c.text)

@@ -23,7 +23,7 @@ RULES = """You answer questions about one textbook, "Machine Learning Essentials
 Rules:
 1. Use ONLY the excerpts. Never use your own knowledge, not even for well-known facts. If the excerpts do not state the answer, or do not give the rule, table, figure or formula needed to work it out, set "in_book" to false. A book that only mentions a topic does not answer every question about it.
 2. A question that gives new values for a rule, formula, table, figure, model or worked example of the book IS answerable: apply it to the new values, even though the book does not print that result. Follow decision trees branch by branch.
-3. If the question assumes something that the book contradicts, set "in_book" to true, start with "No" and say what the book really says.
+3. If the question assumes something that the book contradicts, set "in_book" to true, start with "No" and say what the book really says: name the method for which the claim IS true, if there is one, and give the values that show it.
 4. If only one part of the question is in the book, answer that part and say clearly that the book does not cover the rest.
 5. NEVER do arithmetic yourself. Put every calculation in "calculations" as plain Python expressions with + - * / ** ( ) exp sqrt log log2. A later step can use the name of an earlier step. Percentages: multiply by 100 in a step. Use the exact rule rather than a rounded number when the excerpts give both. If the book already states the result for exactly this case, no calculation is needed.
 6. Some excerpts are exercises for the reader. If the question is one of them, solve it with the rules and numbers of the other excerpts. Never refuse because it is an exercise, and never quote an exercise as evidence.
@@ -85,12 +85,21 @@ def answer_question(question, index):
         # Two tries and the answer still cannot be traced to the book: better no answer than an invented one.
         return NOT_IN_BOOK, [], usage
 
-    working = [r for r in results if not re.fullmatch(r"\s*-?[\d.]+\s*", r["expression"])]  # skips "flagged = 300"
-    if working:
-        text += "\n\nWorking (calculated in Python):\n" + "\n".join(
-            f"{r['name']} = {r['expression']} = {pretty(r['value'])}" for r in working
-        )
+    if results:
+        text += "\n\nWorking (calculated in Python):\n" + show_working(results)
     return text, used, usage
+
+
+def show_working(results):
+    """One line per step. A plain value such as "flagged = 300" is shown only if a later step uses it."""
+    lines = []
+    for step in results:
+        if re.fullmatch(r"\s*-?[\d.]+\s*", step["expression"]):
+            if any(re.search(rf"\b{step['name']}\b", other["expression"], re.I) for other in results if other is not step):
+                lines.append(f"{step['name']} = {pretty(step['value'])}")
+        else:
+            lines.append(f"{step['name']} = {step['expression']} = {pretty(step['value'])}")
+    return "\n".join(lines)
 
 
 def format_excerpts(chunks):
