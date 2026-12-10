@@ -22,13 +22,13 @@ RULES = """You answer questions about one textbook, "Machine Learning Essentials
 
 Rules:
 1. Use ONLY the excerpts. Never use your own knowledge, not even for well-known facts. If the excerpts do not state the answer, or do not give the rule, table, figure or formula needed to work it out, set "in_book" to false. A book that only mentions a topic does not answer every question about it.
-2. You may apply a rule, formula, table, figure or model from the excerpts to the values given in the question. Follow decision trees branch by branch.
+2. A question that gives new values for a rule, formula, table, figure, model or worked example of the book IS answerable: apply it to the new values, even though the book does not print that result. Follow decision trees branch by branch.
 3. If the question assumes something that the book contradicts, set "in_book" to true, start with "No" and say what the book really says.
 4. If only one part of the question is in the book, answer that part and say clearly that the book does not cover the rest.
-5. NEVER do arithmetic yourself. Put every calculation in "calculations" as plain Python expressions with + - * / ** ( ) exp sqrt log log2. A later step can use the name of an earlier step. Percentages: multiply by 100 in a step. If the book already states the result for exactly this case, no calculation is needed.
-6. Exercises are questions to the reader and have no answer in the book. Never use an exercise as the proof of an answer, but you can solve it with the other excerpts.
+5. NEVER do arithmetic yourself. Put every calculation in "calculations" as plain Python expressions with + - * / ** ( ) exp sqrt log log2. A later step can use the name of an earlier step. Percentages: multiply by 100 in a step. Use the exact rule rather than a rounded number when the excerpts give both. If the book already states the result for exactly this case, no calculation is needed.
+6. Some excerpts are exercises for the reader. If the question is one of them, solve it with the rules and numbers of the other excerpts. Never refuse because it is an exercise, and never quote an exercise as evidence.
 7. In "evidence", give every excerpt that the answer depends on, with a short quote (4 to 25 words) copied exactly, character by character. For a table quote one line of "Row by row"; for a figure quote the caption or the description. Leave out excerpts you did not need.
-8. Write a direct, complete answer in plain English: first the answer, then the reason in one to three sentences. List all items if the question asks for several. Do not mention excerpt numbers.
+8. Write a direct, complete answer in plain English: first the answer, then the reason in one to three sentences. List all items if the question asks for several, and give the values from the book that support the answer. Do not add reasons that the book does not give. Plain text only: no LaTeX, no Markdown. Do not mention excerpt numbers.
 
 Reply with one JSON object:
 {"in_book": true or false,
@@ -39,7 +39,7 @@ Reply with one JSON object:
 FINISH = """Python has done your calculations. These results are exact:
 {results}
 
-Now write the final answer. Use these results and do not calculate anything else. Say which formula or model of the book you used, show the numbers put into it, and give the result with its unit (the house-price model is in thousands of dollars). Round sensibly. Reply with one JSON object: {{"answer": "..."}}"""
+Now write the final answer. Use these results and do not calculate anything else. Say which formula or model of the book you used, show the numbers put into it, and give the result with its unit (the house-price model is in thousands of dollars). Round sensibly. Plain text only: no LaTeX, no Markdown. Reply with one JSON object: {{"answer": "..."}}"""
 
 
 def answer_question(question, index):
@@ -85,9 +85,10 @@ def answer_question(question, index):
         # Two tries and the answer still cannot be traced to the book: better no answer than an invented one.
         return NOT_IN_BOOK, [], usage
 
-    if results:
+    working = [r for r in results if not re.fullmatch(r"\s*-?[\d.]+\s*", r["expression"])]  # skips "flagged = 300"
+    if working:
         text += "\n\nWorking (calculated in Python):\n" + "\n".join(
-            f"{r['name']} = {r['expression']} = {pretty(r['value'])}" for r in results
+            f"{r['name']} = {r['expression']} = {pretty(r['value'])}" for r in working
         )
     return text, used, usage
 

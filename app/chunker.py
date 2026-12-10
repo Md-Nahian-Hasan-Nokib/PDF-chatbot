@@ -62,7 +62,7 @@ def make_chunks(elements, max_words=None):
         if element.kind == "figure":
             text += f"\nWhat the figure shows: {descriptions[element.label]}"
         if element.kind == "exercise":
-            text = "Exercise (the book gives no answer) " + text
+            text = "Exercise for the reader: " + text
 
         if element.kind in WHOLE:
             add(element, text)
