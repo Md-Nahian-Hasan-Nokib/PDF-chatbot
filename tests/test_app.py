@@ -82,6 +82,13 @@ def test_invented_quote_is_rejected(client, monkeypatch):
     assert reply["sources"] == [] and "don't know" in reply["answer"]
 
 
+def test_misspelled_field_is_not_a_refusal(client, monkeypatch):
+    evidence = [{"excerpt": 1, "quote": "Ridge = no; Lasso = yes"}]
+    fake_llm(monkeypatch, {"in_bool": True, "evidence": evidence, "answer": "No, only lasso does."})
+    reply = client.post("/ask", json={"question": "Does ridge regression set weights to exactly zero?"}).json()
+    assert reply["answer"] == "No, only lasso does." and reply["sources"][0]["label"] == "Table 3.5.1"
+
+
 def test_number_from_nowhere_is_rejected():
     assert answer.unsupported_numbers("It is 1234.", ["The book says 12."], []) == ["1234"]
     results = [{"name": "p", "expression": "95/300", "value": 95 / 300}]

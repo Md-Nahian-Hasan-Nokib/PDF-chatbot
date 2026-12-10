@@ -53,7 +53,9 @@ def answer_question(question, index):
 
     for attempt in range(2):
         draft = ask_json(messages, usage)
-        if not is_true(draft.get("in_book")):
+        # The model sometimes misspells the field ("in_bool"). A missing field is not a "no":
+        # the checks below still decide whether the answer can be trusted.
+        if "in_book" in draft and not is_true(draft["in_book"]):
             return NOT_IN_BOOK, [], usage
 
         used, problems = check_evidence(draft.get("evidence"), chunks, allow_exercises=attempt > 0)
