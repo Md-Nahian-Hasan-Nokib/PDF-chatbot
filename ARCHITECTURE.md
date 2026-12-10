@@ -6,16 +6,16 @@
 Machine_Learning_Essentials.pdf
         |
         v
-app/pdf/extract.py     fonts, colours and lines tell what each piece is
-        |          text | definition | worked example | formula | table | figure
-        |          each with its section, page, label and caption
+app/pdf/extract.py    fonts, colours and lines tell what each piece is
+        |             text | definition | worked example | formula | table | figure
+        |             each with its section, page, label and caption
         v
-app/pdf/chunker.py     tables, figures, formulas and worked examples stay whole
-        |          other paragraphs are packed up to 180 words
-        |  <------ data/figures.json   saved description of each figure
+app/pdf/chunker.py    tables, figures, formulas and worked examples stay whole
+        |             other paragraphs are packed up to 180 words
+        |  <--------- data/figures.json   saved description of each figure
         v
-app/chat/search.py      embeddings -> FAISS        words -> BM25
-                   155 chunks, saved in index/
+app/chat/search.py    embeddings -> FAISS        words -> BM25
+                      155 chunks, saved in index/
 ```
 
 The index is rebuilt automatically when the PDF, the figure descriptions or the extraction code change.
@@ -26,14 +26,14 @@ The index is rebuilt automatically when the PDF, the figure descriptions or the 
 POST /ask {"question": ...}
         |
         v
-app/main.py        checks the input
+app/main.py           checks the input
         |
         v
-app/chat/search.py      FAISS ranking + BM25 ranking -> merged -> best 8 chunks
+app/chat/search.py    FAISS ranking + BM25 ranking -> merged -> best 8 chunks
         |
         v
-app/chat/answer.py      LLM call 1 returns JSON:
-        |            in_book, evidence (quotes), calculations, answer
+app/chat/answer.py    LLM call 1 returns JSON:
+        |               in_book, evidence (quotes), calculations, answer
         |
         +-- in_book is false ------------------------> "I don't know", sources: []
         |
