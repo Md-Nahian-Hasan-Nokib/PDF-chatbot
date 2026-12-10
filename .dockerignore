@@ -1,0 +1,8 @@
+.venv
+.env
+.git
+index
+**/__pycache__
+eval
+tests
+*.md

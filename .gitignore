@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+index/
+*.log
+NidusLab_AI_Software_Engineer_Intern_Task.pdf

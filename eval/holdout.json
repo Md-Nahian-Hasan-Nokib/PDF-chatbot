@@ -1,0 +1,23 @@
+[
+{"id":"HT1","type":"text","question":"What do the k-means++ starting centroids fix?","expected":"They are spread apart, which greatly reduces the risk of a poor local optimum.","must":["local optim|poor|risk","apart|spread"],"page":43},
+{"id":"HT2","type":"text","question":"Is AUC of 0.5 good?","expected":"No, 0.5 is random guessing.","must":["random"],"page":26},
+{"id":"HT3","type":"text","question":"What does removing a training point that is not a support vector do to the SVM?","expected":"Nothing; only support vectors determine the boundary.","must":["not change|without changing|unchanged|no effect|nothing|does not (affect|alter)|not affect"],"page":35},
+{"id":"HB1","type":"table","question":"Which activation function has outputs that sum to 1 and where is it used?","expected":"Softmax; output layer for multiclass classification.","must":["softmax","multiclass|output layer"],"page":40,"label":"Table 8.2.1"},
+{"id":"HB2","type":"table","question":"Compare k-NN and Naive Bayes on training effort and prediction effort.","expected":"k-NN: none / high. Naive Bayes: one pass of counting / very low.","must":["none|no training|stores","high","one pass","very low"],"page":31,"label":"Table 6.2.1"},
+{"id":"HB3","type":"table","question":"List every algorithm in the selection guide that does not need scaling.","expected":"Naive Bayes, decision tree, random forest, gradient boosting.","must":["bayes","decision tree","random forest","gradient boosting"],"must_not":["kernel svm","neural network"],"page":47,"label":"Table A.1.1"},
+{"id":"HB4","type":"table","question":"What is the average price of the five houses in the toy dataset?","expected":"(210+345+190+360+268)/5 = 274.6, so $274,600.","must":["274[.,]6"],"page":6,"label":"Table 1.2.1"},
+{"id":"HF1","type":"figure","question":"Loan tree: income 40k exactly, no guarantor. Decision?","expected":"Reject: 40k is not above 40k, so guarantor is asked; no guarantor gives reject.","must":["reject"],"page":33,"label":"Figure 7.1.1"},
+{"id":"HF2","type":"figure","question":"What is the entropy and the misclassification impurity at p = 0.5?","expected":"Entropy 1 bit, misclassification 0.5.","must":["\\b1(\\.0)?\\b|one bit","0\\.5"],"page":34,"label":"Figure 7.1.2"},
+{"id":"HF3","type":"figure","question":"What output does Leaky ReLU give around z = -4 compared with ReLU?","expected":"About -0.4; ReLU gives 0.","must":["0\\.4","\\b0\\b|zero"],"page":39,"label":"Figure 8.2.1"},
+{"id":"HF4","type":"figure","question":"Roughly how much variance do the first 10 principal components of the digit images keep?","expected":"About 74%.","must":["7[34]|0\\.7"],"page":45,"label":"Figure 9.3.1"},
+{"id":"HC1","type":"calculation","question":"A classifier has TP = 40, FP = 10, FN = 20 and TN = 130. Give accuracy, precision, recall, specificity and F1.","expected":"0.85, 0.80, 0.667, 0.929, 0.727","must":["0\\.85|85","0\\.8|80","66\\.[67]|0\\.66|0\\.67|67","92\\.[89]|0\\.92|0\\.93|93","72\\.7|0\\.72|0\\.73|73"],"page":26,"label":"Table 5.3.2"},
+{"id":"HC2","type":"calculation","question":"How many parameters, including biases, would a fully connected network with 5 inputs, one hidden layer of 4 units and 2 outputs have?","expected":"5*4 + 4 + 4*2 + 2 = 34","must":["34"],"page":39,"label":"Figure 8.1.1"},
+{"id":"HC3","type":"calculation","question":"The house-price model predicts which is more expensive: 80 m² and new, or 100 m² and 30 years old? By how much?","expected":"208 vs 205: the 80 m² new house by 3 thousand dollars.","must":["208","205"],"page":16},
+{"id":"HC4","type":"calculation","question":"What is the Manhattan distance between the points (1, 2) and (4, 6)?","expected":"3 + 4 = 7","must":["7"],"page":30},
+{"id":"HN1","type":"not in book","question":"How does the LSTM forget gate work?","expected":"Not in the book (LSTM is only named).","unknown":true},
+{"id":"HN2","type":"not in book","question":"What is LoRA fine-tuning?","expected":"Not in the book.","unknown":true},
+{"id":"HN3","type":"not in book","question":"How much does it cost to train a random forest on AWS?","expected":"Not in the book.","unknown":true},
+{"id":"HN4","type":"not in book","question":"In the loan tree, what interest rate does an approved applicant get?","expected":"Not in the book.","unknown":true},
+{"id":"HP1","type":"false premise","question":"Why does Naive Bayes need feature scaling?","expected":"It does not; k-NN does.","must":["not|no\\b"],"page":31,"label":"Table 6.2.1"},
+{"id":"HP2","type":"false premise","question":"Which chapter of the book covers reinforcement learning algorithms in depth?","expected":"None; reinforcement learning is only defined in section 1.3.","must":["no chapter|none|not|only"],"page":null}
+]
