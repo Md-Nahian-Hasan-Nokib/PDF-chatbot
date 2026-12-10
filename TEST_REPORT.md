@@ -14,9 +14,9 @@
 | False premise | 4 / 4 | 1 / 2 |
 | **Total** | **42 / 42** | **20 / 21** |
 
-The main set was used to find and fix mistakes, so its final score is too optimistic. The holdout set was written before the first LLM run and no rule was changed because of it, so it is the fairer number.
+The holdout set is the fairer number. Its questions were written before the first LLM run, and nothing was changed because of them. The main set was used to find and fix mistakes, so its last score looks better than it should.
 
-All runs, not only the last one:
+These are all the runs, not only the best one:
 
 | Run | Main set | Holdout set | What changed before this run |
 |---|---|---|---|
@@ -25,41 +25,52 @@ All runs, not only the last one:
 | 3 | 41 / 42 | 20 / 21 | false claims get the true case; the checker accepts 0.32 for 31.7% (question C2) |
 | 4 | 42 / 42 | 20 / 21 | a misspelled field is no longer a refusal |
 
-The LLM does not give the same reply every time. A new run can differ by one or two questions.
+The LLM does not reply the same way every time, so a new run can differ by one or two questions.
 
 ## How an answer is checked
 
-`eval/run_eval.py` marks an answer as correct if it contains the key facts and cites the expected page, table or figure. For a question that is not in the book, the sources list must be empty. This is a rough check, so the answers were also read in full. Claude, the AI tool, did that reading.
+The script `eval/run_eval.py` looks for the key facts in the answer and for the right page, table or figure in the sources. If the book has no answer, the sources list must be empty.
+
+A script can miss a badly written answer. So Claude, the AI tool, read all answers in full, and I read the questions and answers and compared some with the book.
 
 - **Search alone:** the right source was in the best 8 chunks for all 51 questions with one known source.
-- **Speed:** 3.9 seconds in the middle, 27.7 seconds in the worst case, when the model was overloaded.
+- **Speed:** half of the questions took 3.9 seconds or less. The slowest took 27.7 seconds, because the model was overloaded.
 - **Tokens:** about 2,300 per question.
 
 ## Mistakes the tool made
 
 **1. It refused an exercise that it could solve (C3, run 1).**
-Asked for the share of true cases if 10% of people are ill, it said "I don't know". The answer is 67.9%.
-*Why:* this is also exercise 2.1. I had labelled exercises "the book gives no answer" so that they would not be used as proof. The model took that as a reason to refuse.
-*Fixed:* new label, and a rule that exercises are solved with the other excerpts.
+The question was: what share of positive tests are true cases if 10% of people are ill? The tool said "I don't know". The right answer is 67.9%.
+
+*Why:* this question is also exercise 2.1 in the book. The program labelled every exercise "the book gives no answer", so that exercises would not be used as proof. The model read the label and refused.
+
+*Fixed:* the label is now neutral, and a rule tells the model to solve exercises with the rest of the book.
 
 **2. It threw away a correct answer because of one wrong letter (B4, run 3).**
-Asked about low training error and high validation error, it said "I don't know", although Table 5.5.1 had been found.
-*Why:* the model wrote `"in_bool": true` instead of `"in_book": true`. My code read the missing field as "no".
-*Fixed:* a missing field is not a refusal any more. The quote check still protects the answer.
+The question was about a low training error and a high validation error. The search found the right table, 5.5.1, but the tool said "I don't know".
 
-**3. My own number check was too strict (C2).**
-It rejected "32%" for a calculated 31.67%. After two rejections a correct answer becomes "I don't know".
-*Why:* the allowed difference was a fixed 0.6%, which does not fit rounding to whole numbers.
-*Fixed:* any correct rounding is accepted. 31% is still rejected.
+*Why:* the model wrote `"in_bool": true` instead of `"in_book": true`. The program could not find the field and read that as "no".
+
+*Fixed:* a missing field no longer means "no". The quote must still be real, so the answer is still checked.
+
+**3. The number check was too strict (C2).**
+Python calculated 31.67% and the model wrote "32%". The program rejected it. If that happens twice, a right answer becomes "I don't know".
+
+*Why:* a number could differ by only 0.6%. Rounding to a whole number can differ by more.
+
+*Fixed:* every correct rounding is accepted. A wrong one, such as 31%, is still rejected.
 
 **4. It says "I don't know" about something the book shows (HP2, not fixed).**
-"Which chapter covers reinforcement learning in depth?" should be answered with "none, it is only defined in section 1.3". It passed in run 2 and failed in runs 3 and 4.
-*Why:* the model sees that no such chapter exists and treats this as "not in the book". An answer about something that is missing has no sentence that can be quoted.
-*Not fixed:* a softer rule could also let invented answers through.
+The question was: which chapter covers reinforcement learning in depth? The right answer is "none, it is only defined in section 1.3". The tool got it right in run 2 and wrong in runs 3 and 4.
+
+*Why:* no such chapter exists, so the model treats the question as "not in the book". There is also no sentence to quote that says "this chapter does not exist".
+
+*Not fixed:* a softer rule could let invented answers through, and that would be worse.
 
 **5. It uses a rounded number (C6, counted as correct, not fixed).**
-For three extra late payments it gives 1.5³ = 3.375. The exact value is e^(0.4 × 3) = 3.32.
-*Why:* the book prints "about 1.5", and the model prefers the printed number, although the rules ask for the exact one.
+For three extra late payments the tool gives 1.5³ = 3.375. The exact value is e^(0.4 × 3) = 3.32.
+
+*Why:* the book says "about 1.5", and the model uses that number, although it is told to prefer the exact rule.
 
 ## Main set, last run
 

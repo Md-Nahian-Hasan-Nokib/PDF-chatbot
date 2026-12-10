@@ -17,7 +17,7 @@ copy .env.example .env            # Linux or Mac: cp .env.example .env
 uvicorn app.main:app --port 8000
 ```
 
-`.env.example` is set up for Gemini. For Groq, OpenAI or Ollama, change `LLM_PROVIDER` and `LLM_MODEL`. I tested only Gemini.
+`.env.example` is set up for Gemini. For Groq, OpenAI or Ollama, change `LLM_PROVIDER` and `LLM_MODEL`. Only Gemini was tested.
 
 The first start downloads a small embedding model (about 70 MB) and builds the search index. Later starts reuse it.
 
@@ -43,7 +43,7 @@ With Docker: `docker build -t pdfbot .` and then `docker run --env-file .env -p 
 
 | Part | Tool |
 |---|---|
-| PDF reading | PyMuPDF and my own rules for this book's layout |
+| PDF reading | PyMuPDF, with rules written for this book's layout |
 | Figure descriptions | Claude Opus 5.5, saved in `data/figures.json` |
 | Embeddings | `BAAI/bge-small-en-v1.5`, runs locally on the CPU |
 | Vector store | FAISS, joined with a BM25 word search |
@@ -51,23 +51,23 @@ With Docker: `docker build -t pdfbot .` and then `docker run --env-file .env -p 
 
 ## Main choices
 
-**Tables.** The book's tables have no vertical lines. I find the columns from the empty space between them, and the rows from the order in which the PDF writes its cells. Each table is stored twice in one chunk: as a grid, and as one line per row where every value keeps its column name (`Algorithm = k-nearest neighbours; ... Scales to big data = slow`). The LLM cannot mix up columns in that form.
+**Tables.** The tables in the book have no vertical lines. The program finds the columns from the empty space between them, and the rows from the order in which the PDF writes its cells. Every table stays in one chunk and is stored in two forms: as a grid, and as one line per row. In the second form each value keeps its column name, for example `Algorithm = k-nearest neighbours; ... Scales to big data = slow`. So the LLM cannot mix up the columns.
 
-**Figures.** The figures are vector drawings, so there is no image to extract. Each page was rendered and Claude wrote a description of each figure. Values on curves were not estimated by eye: `scripts/measure_figures.py` reads the points of the curve from the PDF and converts them with the axis ticks. That is how the description knows that the early stop is at epoch 76. The decision tree is written as four full rules, because its plain text is only a list of loose words. The descriptions are committed, so no vision model is needed to run the tool.
+**Figures.** The figures are drawn into the page, so there is no image file to extract. Claude looked at each rendered page and wrote a description, and I compared all 18 with the PDF. The important values on curves were not guessed: `scripts/measure_figures.py` reads the points of a curve from the PDF and converts them with the axis ticks. That is how we know that the early stop is at epoch 76. The loan tree is written as four complete rules. The descriptions are saved in the repository, so you do not need a vision model.
 
-**Formulas.** Normal text extraction loses the fraction bar. I find the bar in the drawing and rebuild the formula, for example `sigmoid(z) = 1 / (1 + e^(−z))`.
+**Formulas.** Normal extraction loses the line of a fraction, and then the formula is wrong. The program finds that line in the drawing and rebuilds the formula, for example `sigmoid(z) = 1 / (1 + e^(−z))`.
 
-**Chunks.** A table, figure, formula or worked example is always one whole chunk. Other paragraphs of the same section and page are packed together up to 180 words. A chunk never crosses a page, so the page in the answer is exact. I tried limits from 1 to 400 words, and the right page was found for 35 of 35 test questions every time. The limit matters little here because the book already consists of short paragraphs. I kept 180 because it keeps related definitions together and stays below the 512 token limit of the embedding model.
+**Chunks.** A table, figure, formula or worked example is always one whole chunk. Other paragraphs from the same section and page are joined, up to 180 words. A chunk never crosses a page, so the page number in the answer is exact. Limits from 1 to 400 words were tested, and the right page was found for 35 of 35 questions each time. So the size matters little for this book, because its paragraphs are already short. 180 words keeps related definitions together and fits the embedding model.
 
-**Search.** Embeddings find the same meaning in other words. BM25 finds exact terms and numbers. The two rankings are merged with reciprocal rank fusion, and the best 8 chunks go to the LLM.
+**Search.** Two searches run for every question. Embeddings find text with the same meaning, and BM25 finds the exact words and numbers. The two rankings are merged, and the best 8 chunks go to the LLM.
 
-**Maths.** The LLM only writes the expression. `app/calculator.py` calculates it with a small parser that allows nothing but arithmetic. A second LLM call writes the answer with the exact result, and the working is added below it.
+**Maths.** The LLM writes only the expression, and Python calculates it. A second LLM call then writes the answer with the exact result. The working is shown below the answer.
 
-**"I don't know".** The prompt allows only the excerpts, but a prompt is not a guarantee. So Python checks two things:
-1. Every source needs a quote, and the quote must really be in that excerpt.
-2. Every number in the answer must come from the excerpts, the question or the calculator.
+**"I don't know".** The LLM is told to use only the chunks it gets, but it may not obey. So Python checks every answer:
+1. Each source needs a quote, and the quote must really be in that chunk.
+2. Each number must come from the chunks, the question or the calculator.
 
-If a check fails, the LLM gets one chance to correct the answer. If it fails again, the tool says "I don't know".
+If a check fails, the LLM may correct its answer once. If it fails again, the tool says "I don't know".
 
 ## Errors
 
