@@ -2,7 +2,7 @@
 
 A FastAPI chatbot that answers questions about one book, *Machine Learning Essentials* (48 pages). It reads the text, tables, figures and formulas, does calculations in Python, shows where each answer comes from, and says "I don't know" when the book has no answer.
 
-**Test result:** 42 of 42 on the main questions and 20 of 21 on a holdout set. Details and mistakes are in [TEST_REPORT.md](TEST_REPORT.md).
+**Test result:** 42 of 42 on the main questions (41 of 42 in a later run) and 20 of 21 on a holdout set. Details and mistakes are in [TEST_REPORT.md](TEST_REPORT.md).
 
 ## How to run it
 

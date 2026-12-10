@@ -14,7 +14,7 @@
 | False premise | 4 / 4 | 1 / 2 |
 | **Total** | **42 / 42** | **20 / 21** |
 
-The holdout set is the fairer number. Its questions were written before the first LLM run, and nothing was changed because of them. The main set was used to find and fix mistakes, so its last score looks better than it should.
+This table shows run 4. The holdout set is the fairer number. Its questions were written before the first LLM run, and nothing was changed because of them. The main set was used to find and fix mistakes, so its last score looks better than it should.
 
 These are all the runs, not only the best one:
 
@@ -24,6 +24,9 @@ These are all the runs, not only the best one:
 | 2 | 39 / 42 | 21 / 21 | exercises are solved, correct rounding is accepted |
 | 3 | 41 / 42 | 20 / 21 | false claims get the true case; the checker accepts 0.32 for 31.7% (question C2) |
 | 4 | 42 / 42 | 20 / 21 | a misspelled field is no longer a refusal |
+| 5 | 41 / 42 | not run | code files were moved, nothing else changed |
+
+In run 5 the failed question was P1, "Does ridge regression set weights to exactly zero?". The answer was correct ("No"), but it did not say that lasso does, and the check asks for that.
 
 The LLM does not reply the same way every time, so a new run can differ by one or two questions.
 
@@ -72,7 +75,7 @@ For three extra late payments the tool gives 1.5³ = 3.375. The exact value is e
 
 *Why:* the book says "about 1.5", and the model uses that number, although it is told to prefer the exact rule.
 
-## Main set, last run
+## Main set, run 4
 
 ### Text
 
@@ -146,7 +149,7 @@ For three extra late payments the tool gives 1.5³ = 3.375. The exact value is e
 | P3 | Since 99% accuracy proves a fraud detector works, why bother with recall? | It does not: a useless model that flags nothing scores 99.0% accuracy with 0% recall. | text p. 26 | correct |
 | P4 | According to the ROC figure, why does logistic regression beat k-NN? | It does not: k-NN has AUC 0.95 against 0.86. | Figure 5.3.1 p. 27 | correct |
 
-## Holdout set, last run
+## Holdout set, run 4
 
 ### Text
 
@@ -199,4 +202,4 @@ For three extra late payments the tool gives 1.5³ = 3.375. The exact value is e
 | HP1 | Why does Naive Bayes need feature scaling? | It does not; k-NN does. | Table 6.2.1 p. 31 | correct |
 | HP2 | Which chapter of the book covers reinforcement learning algorithms in depth? | None; reinforcement learning is only defined in section 1.3. | none | **wrong:** said I don't know |
 
-The full text of every answer is in `eval/results/`.
+The full text of every answer from run 4 is in `eval/results/`.
