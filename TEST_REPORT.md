@@ -31,7 +31,7 @@ The LLM does not reply the same way every time, so a new run can differ by one o
 
 The script `eval/run_eval.py` looks for the key facts in the answer and for the right page, table or figure in the sources. If the book has no answer, the sources list must be empty.
 
-A script can miss a badly written answer. So Claude, the AI tool, read all answers in full, and I read the questions and answers and compared some with the book.
+A script can miss a badly written answer. So Claude, the AI tool, read the answers, and I read the questions and answers and compared some with the book.
 
 - **Search alone:** the right source was in the best 8 chunks for all 51 questions with one known source.
 - **Speed:** half of the questions took 3.9 seconds or less. The slowest took 27.7 seconds, because the model was overloaded.
