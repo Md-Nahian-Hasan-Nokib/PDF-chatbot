@@ -9,6 +9,7 @@ An answer passes when it contains the expected key facts (regular expressions in
 An "unknown" question passes when the sources list is empty. Key facts are a rough
 check, so the full answers are written to eval/results/ and were read by hand too.
 """
+import argparse
 import json
 import re
 import sys
@@ -78,11 +79,14 @@ def run(client, questions, name):
 
 
 if __name__ == "__main__":
-    files = [a for a in sys.argv[1:] if not a.startswith("--")] or [str(Path(__file__).parent / "questions.json")]
+    parser = argparse.ArgumentParser(description="Ask the test questions and check the answers.")
+    parser.add_argument("files", nargs="*", type=Path, default=[Path(__file__).parent / "questions.json"])
+    parser.add_argument("--search-only", action="store_true", help="only check the search, needs no LLM")
+    options = parser.parse_args()
     with TestClient(main.app) as client:
-        for file in files:
-            questions = json.loads(Path(file).read_text(encoding="utf-8"))
-            if "--search-only" in sys.argv:
+        for file in options.files:
+            questions = json.loads(file.read_text(encoding="utf-8"))
+            if options.search_only:
                 search_only(questions)
             else:
-                run(client, questions, Path(file).stem)
+                run(client, questions, file.stem)
