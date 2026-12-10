@@ -85,7 +85,19 @@ def test_invented_quote_is_rejected(client, monkeypatch):
 def test_number_from_nowhere_is_rejected():
     assert answer.unsupported_numbers("It is 1234.", ["The book says 12."], []) == ["1234"]
     results = [{"name": "p", "expression": "95/300", "value": 95 / 300}]
-    assert answer.unsupported_numbers("Precision is 31.7%.", ["95 of 300"], results) == []
+    for rounded in ("31.67%", "31.7%", "32%", "0.317"):
+        assert answer.unsupported_numbers(f"Precision is {rounded}.", ["95 of 300"], results) == []
+    assert answer.unsupported_numbers("Precision is 31%.", ["95 of 300"], results) == ["31"]
+
+
+def test_exercise_is_not_proof(client):
+    chunks = main.state["index"].chunks
+    exercise = next(c for c in chunks if "flags 300 transactions" in c.text)
+    example = next(c for c in chunks if "A fraud detector is tested" in c.text)
+    asks = {"excerpt": 1, "quote": "it now flags 300 transactions, 95 of them fraudulent"}
+    proves = {"excerpt": 2, "quote": "tested on 10,000 transactions, 100 of which are fraudulent"}
+    assert answer.check_evidence([asks], [exercise, example])[0] == []
+    assert answer.check_evidence([asks, proves], [exercise, example]) == ([example], [])
 
 
 def test_calculation_is_done_in_python(client, monkeypatch):

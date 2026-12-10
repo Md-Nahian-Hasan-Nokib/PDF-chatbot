@@ -56,7 +56,7 @@ def answer_question(question, index):
         if not is_true(draft.get("in_book")):
             return NOT_IN_BOOK, [], usage
 
-        used, problems = check_evidence(draft.get("evidence"), chunks)
+        used, problems = check_evidence(draft.get("evidence"), chunks, allow_exercises=attempt > 0)
         results = []
         try:
             results = run_steps(draft.get("calculations") or [])
@@ -129,7 +129,7 @@ def quote_is_in(quote, text):
     return sum(run in runs for run in wanted) >= 0.85 * len(wanted)
 
 
-def check_evidence(evidence, chunks):
+def check_evidence(evidence, chunks, allow_exercises=False):
     """Keep the excerpts whose quote is real. Returns (chunks, list of problems)."""
     used = []
     for item in evidence if isinstance(evidence, list) else []:
@@ -146,18 +146,26 @@ def check_evidence(evidence, chunks):
                 break
         else:
             log.info("Quote not found in the excerpts: %s", quote)
-    # Exercises only ask. They are not a source when a real one was found as well.
-    used = [c for c in used if not c.section.endswith("Exercises")] or used
+    # An exercise only asks, so it proves nothing. It is accepted alone on the second try,
+    # because someone may ask what an exercise says.
+    real = [c for c in used if not c.section.endswith("Exercises")]
+    if used and not real and not allow_exercises:
+        return [], ["You only quoted an exercise. Quote the excerpts that contain the rule or the numbers you used."]
+    used = real or used
     if not used:
         return [], ["No quote in \"evidence\" was found in the excerpts. Copy the words exactly, or set in_book to false."]
     return used, []
 
 
-def numbers_in(text):
-    """Numbers in a text. Section, figure and table numbers such as 7.1.1 are skipped."""
+def number_strings(text):
+    """Numbers as written. Section, figure and table numbers such as 7.1.1 are skipped."""
     text = re.sub(r"\b[\dA]\.\d\.\d\b", " ", text)
     text = re.sub(r"(?<=\d),(?=\d{3})", "", text)
-    return {float(n) for n in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", text)}
+    return set(re.findall(r"(?<![\w.])\d+(?:\.\d+)?", text))
+
+
+def numbers_in(text):
+    return {float(n) for n in number_strings(text)}
 
 
 def unsupported_numbers(answer, sources, results):
@@ -167,10 +175,12 @@ def unsupported_numbers(answer, sources, results):
     # The same value may be written as 0.67 or 67%, or as 179.5 (thousand) or $179,500.
     allowed |= {n * 100 for n in allowed} | {n / 100 for n in allowed} | {n * 1000 for n in allowed}
 
-    def known(number):
+    def known(written):
+        number = float(written)
         if number <= 10 and number == int(number):  # "two branches", "step 3"
             return True
-        # 0.6% of tolerance accepts a sensible rounding such as 31.67 -> 31.7
-        return any(abs(number - a) <= max(0.006 * abs(a), 0.0051 if a < 1 else 0) for a in allowed)
+        # A correct rounding is fine: 31.6667 may be written as 31.67, 31.7 or 32, but not as 31.
+        decimals = len(written.partition(".")[2])
+        return any(abs(number - a) <= 0.5 * 10**-decimals + 1e-9 for a in allowed)
 
-    return [f"{n:g}" for n in sorted(numbers_in(answer)) if not known(n)]
+    return sorted((n for n in number_strings(answer) if not known(n)), key=float)
